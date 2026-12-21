@@ -1,5 +1,5 @@
 {
-  "_note": "Book weights for the weekly rotation (claude/social-demand-research.md). Unknown checked books get weight 1. Weights set how often a book comes up; within a book, verses go in reading order unless listed in famous.",
+  "_note": "Book weights for the weekly rotation (claude/social-demand-research.md). Unknown checked books get weight 1. Weights set how often a book comes up; within a book, verses go in reading order unless listed in famous. maxBooksPerWeek caps New on the shelf cards per week (slotted on Thursday).",
   "weights": {
     "vivekachudamani": 3,
     "vishnu-sahasranama": 3,
@@ -64,5 +64,6 @@
       ]
     }
   ],
-  "_slugCheck": "isha-upanishad and mandukya-upanishad: slugs assumed; confirm against /api/books once the Upanishads go live (Thu/Fri 24-25 Dec per coordinator). Weights only apply to books that carry the checked marker."
+  "_slugCheck": "isha-upanishad and mandukya-upanishad: slugs assumed; confirm against /api/books once the Upanishads go live (Thu/Fri 24-25 Dec per coordinator). Weights only apply to books that carry the checked marker.",
+  "maxBooksPerWeek": 1
 }

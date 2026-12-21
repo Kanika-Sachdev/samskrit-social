@@ -1,16 +1,21 @@
 #!/usr/bin/env node
 // Schedule the approved rows in Postiz. Drafts only unless --live.
-// Usage: node scripts/schedule-week.js --plan out/2026-12-28/plan.json --approved approved.json [--live] [--time 14:00]
-// approved.json = ["2026-12-28", "2026-12-29", ...] (dates whose Approve box is ticked), or {"dates":[...]}
+// Usage: node scripts/schedule-week.js --plan out/2026-12-28/plan.json --approved 2026-12-28,2026-12-29 [--live] [--time 14:00]
+// --approved: comma-separated dates whose Approve box is ticked, or a JSON file ([...] or {"dates":[...]})
 const fs = require('fs');
 const postiz = require('../lib/postiz');
-const cfgPath = require('path').join(__dirname, '..', 'config', 'postiz.json');
+const path = require('path');
+const cfgPath = path.join(__dirname, '..', 'config', 'postiz.json');
 
 const args = Object.fromEntries(process.argv.slice(2).map((a, i, arr) => a.startsWith('--') ? [a.slice(2), arr[i + 1] && !arr[i + 1].startsWith('--') ? arr[i + 1] : true] : []).filter(x => x.length));
 const planFile = args.plan; if (!planFile) { console.error('need --plan'); process.exit(2); }
 const plan = JSON.parse(fs.readFileSync(planFile, 'utf8'));
-let approved = args.approved ? JSON.parse(fs.readFileSync(args.approved, 'utf8')) : [];
-if (approved.dates) approved = approved.dates;
+// --approved takes a JSON file (array or {dates:[...]}) or a comma-separated list of dates.
+let approved = [];
+if (args.approved) {
+  if (fs.existsSync(args.approved)) { approved = JSON.parse(fs.readFileSync(args.approved, 'utf8')); if (approved.dates) approved = approved.dates; }
+  else approved = String(args.approved).split(',').map(s => s.trim()).filter(Boolean);
+}
 const live = !!args.live;
 const timeUtc = args.time || '14:00'; // 19:30 IST
 const log = (m) => console.error('[schedule] ' + m);
@@ -22,11 +27,16 @@ async function loadConfig() {
     const ch = postiz.mapChannels(list);
     cfg.channels = Object.fromEntries(Object.entries(ch).filter(([, v]) => v).map(([k, v]) => [k, v.id]));
     if (ch.pinterest) {
-      try {
-        const boards = await postiz.trigger(ch.pinterest.id, 'getBoards');
-        const arr = boards.output || boards;
-        cfg.boards = Object.fromEntries((arr || []).map(b => [b.name || b.label, b.id || b.value]));
-      } catch (e) { log('could not read Pinterest boards: ' + e.message); cfg.boards = {}; }
+      cfg.boards = {};
+      for (const method of ['getBoards', 'boards']) {
+        try {
+          const boards = await postiz.trigger(ch.pinterest.id, method);
+          const arr = boards.output || boards;
+          if (Array.isArray(arr) && arr.length) { cfg.boards = Object.fromEntries(arr.map(b => [b.name || b.label, String(b.id || b.value)])); break; }
+        } catch (e) { log(`Pinterest ${method}: ${e.message.split('\n')[0]}`); }
+      }
+      const handPath = path.join(__dirname, '..', 'config', 'boards.json');
+      if (!Object.keys(cfg.boards).length && fs.existsSync(handPath)) { cfg.boards = JSON.parse(fs.readFileSync(handPath, 'utf8')); log('Pinterest boards from config/boards.json'); }
     }
     fs.writeFileSync(cfgPath, JSON.stringify(cfg, null, 2));
   }

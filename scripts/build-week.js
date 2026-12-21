@@ -12,7 +12,7 @@ const { renderSlides, close } = require('../lib/render');
 const args = Object.fromEntries(process.argv.slice(2).map((a, i, arr) => a.startsWith('--') ? [a.slice(2), arr[i + 1] && !arr[i + 1].startsWith('--') ? arr[i + 1] : true] : []).filter(x => x.length));
 const monday = args.monday;
 if (!monday) { console.error('need --monday YYYY-MM-DD'); process.exit(2); }
-const outDir = args.out || path.join('out', monday);
+const outDir = path.join(args.out || 'out', monday); // --out is the base folder; the week goes in <out>/<monday>/
 const history = args.history ? JSON.parse(fs.readFileSync(args.history, 'utf8')) : {};
 const doUpload = !args['no-upload'];
 const log = (m) => console.error('[build] ' + m);
