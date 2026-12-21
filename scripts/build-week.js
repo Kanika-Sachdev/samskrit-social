@@ -76,7 +76,8 @@ const log = (m) => console.error('[build] ' + m);
   // Weekly reel (posted by hand from the Instagram app with a trending sound): the Sunday verse,
   // rendered silent over a rotating background. Not in rows, so the Monday run never posts it.
   let reel = null;
-  if (!args.only && !args['no-reel']) {
+  const reelOn = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'config', 'channels.json'), 'utf8')).reel === true; } catch { return false; } })();
+  if (!args.only && !args['no-reel'] && (reelOn || args.reel)) {
     const src = [...rows].reverse().find(r => r.kind === 'verse');
     if (src) {
       const bgs = ['assets/reels/bg/manuscript.mp4', 'brand', 'assets/reels/bg/river.mp4', 'brand', 'assets/reels/bg/banyan.mp4', 'brand'];
