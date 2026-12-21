@@ -72,9 +72,31 @@ const log = (m) => console.error('[build] ' + m);
   }
   await close();
   fs.mkdirSync(outDir, { recursive: true });
-  fs.writeFileSync(path.join(outDir, 'plan.json'), JSON.stringify({ monday, rows }, null, 2));
+
+  // Weekly reel (posted by hand from the Instagram app with a trending sound): the Sunday verse,
+  // rendered silent over a rotating background. Not in rows, so the Monday run never posts it.
+  let reel = null;
+  if (!args.only && !args['no-reel']) {
+    const src = [...rows].reverse().find(r => r.kind === 'verse');
+    if (src) {
+      const bgs = ['assets/reels/bg/manuscript.mp4', 'brand', 'assets/reels/bg/river.mp4', 'brand', 'assets/reels/bg/banyan.mp4', 'brand'];
+      const week = Math.floor(new Date(monday + 'T00:00:00Z').getTime() / (7 * 864e5));
+      const bg = bgs[week % bgs.length];
+      try {
+        const { renderReel } = require('./render-reel');
+        const r = await renderReel({ slug: src.slug, nodeId: src.nodeId, bg: bg === 'brand' ? 'brand' : path.join(__dirname, '..', bg), out: path.join(outDir, `${monday}-reel-${src.slug}-${src.nodeId}.mp4`) });
+        let video = '', still = '';
+        if (doUpload) { video = await postiz.upload(r.out); still = await postiz.upload(r.still); }
+        reel = { date: src.date, day: src.day, format: 'Reel', ref: src.ref, slug: src.slug, nodeId: src.nodeId, file: r.out, video, still, seconds: r.seconds, background: bg,
+          caption: src.captions.feed, note: 'Post by hand: open the video link on your phone, save it, post it as a Reel in the Instagram app, add a trending or suggested sound, paste the caption.' };
+        log(`reel: ${src.ref} (${r.seconds} s, ${bg})`);
+      } catch (e) { log('reel failed: ' + e.message); }
+    }
+  }
+  fs.writeFileSync(path.join(outDir, 'plan.json'), JSON.stringify({ monday, rows, reel }, null, 2));
   // Sheet rows (A:J): Date | Day | Format | Ref | Preview | Caption | Link | Approve | Note | Scheduled
   const sheet = rows.map(r => [r.date, r.day, r.format, r.ref, r.preview ? `=IMAGE("${r.preview}")` : '', r.caption, r.link, false, r.note, '']);
+  if (reel) sheet.push([reel.date, reel.day, 'Reel', reel.ref, reel.still ? `=IMAGE("${reel.still}")` : '', reel.caption, reel.video, false, reel.note, 'by hand']);
   fs.writeFileSync(path.join(outDir, 'sheet-rows.json'), JSON.stringify(sheet, null, 2));
   console.log(JSON.stringify({ monday, count: rows.length, outDir, items: rows.map(r => `${r.date} ${r.day} ${r.format} ${r.ref}`) }, null, 2));
 })().catch(e => { console.error('[build] FAILED: ' + e.message); process.exit(1); });

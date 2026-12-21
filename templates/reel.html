@@ -40,24 +40,38 @@ function halves(line) {
   for (let i = 1; i < words.length; i++) { acc += words[i - 1].length + 1; const d = Math.abs(acc - total / 2); if (d < bestD) { bestD = d; best = i; } }
   return [words.slice(0, best).join(' '), words.slice(best).join(' ')];
 }
-function padas(dev) {
-  const lines = dev.replace(/॥\s*[०-९0-9]+\s*॥/g, '॥').split(/\n+/).map(s => s.trim()).filter(Boolean);
-  const out = [];
-  lines.forEach(l => halves(l).forEach(h => out.push(h)));
-  return out.map(p => esc(p).replace(/\s*।\s*$/, '\u00a0<span class="danda">।</span>').replace(/\s*॥\s*$/, END));
+// Measure text width at the pāda size, to keep a verse line whole when it fits.
+function widthOf(html, px) {
+  const m = document.createElement('div');
+  m.className = 'pada'; m.style.cssText = `position:absolute;visibility:hidden;white-space:nowrap;font-size:${px}px`;
+  m.innerHTML = html; document.body.appendChild(m);
+  const w = m.getBoundingClientRect().width; m.remove(); return w;
+}
+const fmt = p => esc(p).replace(/\s*।\s*$/, '\u00a0<span class="danda">।</span>').replace(/\s*॥\s*$/, END);
+function verseLines(dev) { return dev.replace(/॥\s*[०-९0-9]+\s*॥/g, '॥').split(/\n+/).map(s => s.trim()).filter(Boolean); }
+// All lines whole if they fit at 58px or more; otherwise every line split into its two pādas. Same treatment for every line.
+function layout(dev, maxW) {
+  const lines = verseLines(dev).map(fmt);
+  const fit = (ls, from, floor) => { let px = from; while (px > floor && ls.some(l => widthOf(l, px) > maxW)) px -= 2; return ls.every(l => widthOf(l, px) <= maxW) ? px : 0; };
+  const whole = fit(lines, 74, 58);
+  if (whole) return { ps: lines, px: whole };
+  const halvesAll = verseLines(dev).flatMap(halves).map(fmt);
+  return { ps: halvesAll, px: fit(halvesAll, 74, 48) || 48 };
 }
 
 // data: { label, dev, iast, en, top } ; returns ids of layers rendered.
-window.__render = (data) => {
+window.__render = async (data) => {
   const root = document.getElementById('root');
-  const ps = padas(data.dev);
+  await document.fonts.load('74px Tiro', 'शुक्लाम्बर'); await document.fonts.ready;
+  const { ps, px } = layout(data.dev, 1080 - 192);
   const iast = esc(data.iast).replace(/\|\|?\s*\d+\s*\|\|?/g, '').replace(/\s*\|+\s*$/gm, '').split(/\n+/).filter(Boolean).join('<br>');
   const L = [];
   L.push(['shade', '<div class="layer shade"></div>']);
   L.push(['label', `<div class="layer"><div class="abs label">${esc(data.label)}<div class="rule"></div></div></div>`]);
   const top0 = data.top || 560, step = 112;
-  ps.forEach((p, i) => L.push([`pada${i}`, `<div class="layer"><div class="abs pada" style="top:${top0 + i * step}px">${p}</div></div>`]));
-  const yI = top0 + ps.length * step + 40;
+  const stepPx = Math.round(px * 1.5);
+  ps.forEach((p, i) => L.push([`pada${i}`, `<div class="layer"><div class="abs pada" style="top:${top0 + i * stepPx}px;font-size:${px}px">${p}</div></div>`]));
+  const yI = top0 + ps.length * stepPx + 40;
   L.push(['iast', `<div class="layer"><div class="abs iast" style="top:${yI}px">${iast}</div></div>`]);
   L.push(['meaning', `<div class="layer"><div class="abs meaning" style="top:${yI + 150}px">${esc(data.en)}</div></div>`]);
   L.push(['end', `<div class="layer"><div class="end">${MARK}<div class="t1">Read it word by word</div><div class="t2">SAMSKRITSAMHITA.ORG</div><div class="t3">Free · Sanskrit, English, Hindi</div></div></div>`]);

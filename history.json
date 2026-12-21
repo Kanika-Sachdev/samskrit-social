@@ -4,7 +4,10 @@
   ],
   "announced": [],
   "skipped": {},
-  "excluded": [],
+  "excluded": [
+    "cmx2ykzio000fu9x3qbljj1pj",
+    "cmx2ykzs60017u9x3knbf51gb"
+  ],
   "weeks": [
     {
       "monday": "2026-12-21",
@@ -13,5 +16,9 @@
       ],
       "updated": "2026-12-21T12:02:33.018Z"
     }
-  ]
+  ],
+  "_excludedNotes": {
+    "cmx2ykzio000fu9x3qbljj1pj": "Vishnu Sahasranama title line, not a verse",
+    "cmx2ykzs60017u9x3knbf51gb": "Vishnu Sahasranama one-line mantra"
+  }
 }
