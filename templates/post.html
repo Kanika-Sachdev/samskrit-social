@@ -52,7 +52,7 @@ function render(data) {
   const els = [];
   data.slides.forEach((s, i) => {
     const ground = s.ground || '';
-    const cls = [sizeCls, ground].join(' ');
+    const cls = [sizeCls, s.type === 'end' ? 'end' : ground].join(' ');
     const n = data.slides.length;
     const count = n > 1 ? `<div class="count">${i + 1} / ${n}</div>` : '';
     let inner = '';
@@ -67,6 +67,8 @@ function render(data) {
       inner = label([s.book, s.ref]) + `<div class="body"><div class="meaning big">${esc(s.meaning)}</div>${s.hindi ? `<div class="hindi">${esc(s.hindi)}</div>` : ''}</div>` + footer(s, n > 1 && !s.last ? count : null);
     } else if (s.type === 'close') {
       inner = `<div class="body close">${BIG}<h1>${esc(s.title || 'Read it in context.')}</h1><p>${esc(s.text || 'The whole text, word by word, free in the library.')}</p><div class="link">samskritsamhita.org &middot; link in bio</div></div>` + footer(s, count);
+    } else if (s.type === 'end') {
+      inner = `<div class="endcard">${BIG}<div class="t1">Read it word by word</div><div class="t2">SAMSKRITSAMHITA.ORG</div><div class="t3">Free &middot; Sanskrit, English, Hindi</div></div>`;
     } else if (s.type === 'book') {
       inner = label([s.series || 'New on the shelf']) + `<div class="body book${s.cover ? '' : ' nocover'}">${s.cover ? `<img class="cover" src="${esc(s.cover)}" alt="">` : ''}<div class="text"><div class="title-dev">${esc(s.title)}</div><div class="title-en">${esc(s.titleEn)}${s.author ? ' &middot; ' + esc(s.author) : ''}</div><div class="desc">${esc(s.desc)}</div><div class="meta">${esc(s.meta || '')}</div></div></div>` + footer({ cta: s.cta || 'Read it free' });
     }

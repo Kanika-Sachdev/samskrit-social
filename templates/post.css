@@ -78,3 +78,12 @@ body { font-family: "Fraunces", serif; -webkit-font-smoothing: antialiased; }
 .book .meta { font-family: "Inter", sans-serif; font-size: 21px; color: var(--quiet); margin-top: 28px; letter-spacing: 0.04em; }
 .book .meta b { color: var(--accent); font-weight: 600; }
 .dev .line { display: block; text-wrap: balance; }
+
+/* End card: the same as the reels' last frame. */
+.slide.end { --bg: #131729; padding: 0; }
+.endcard { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.endcard .bigmark { height: 140px; width: auto; }
+.endcard .bigmark path { fill: var(--red); }
+.endcard .t1 { margin-top: 56px; font-family: "Fraunces", serif; font-weight: 300; font-size: 56px; color: var(--parchment); }
+.endcard .t2 { margin-top: 24px; font-family: "Inter", sans-serif; font-weight: 600; font-size: 31px; letter-spacing: 0.12em; color: var(--gold); }
+.endcard .t3 { margin-top: 18px; font-family: "Inter", sans-serif; font-size: 27px; color: rgba(245,240,232,0.7); }
