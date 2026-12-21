@@ -3,7 +3,7 @@
 // Usage: node scripts/build-week.js --monday 2026-12-28 [--history history.json] [--no-upload] [--out out/2026-12-28]
 const fs = require('fs');
 const path = require('path');
-const { plan } = require('../lib/pick');
+const { plan, refOf, displayName } = require('../lib/pick');
 const compose = require('../lib/compose');
 const captions = require('../lib/captions');
 const site = require('../lib/site');
@@ -18,7 +18,23 @@ const doUpload = !args['no-upload'];
 const log = (m) => console.error('[build] ' + m);
 
 (async () => {
-  const p = await plan({ monday, history, log });
+  // --only <slug>/<nodeId> --date YYYY-MM-DD: build a single verse post for that date instead of a week.
+  let p;
+  if (args.only) {
+    const [slug, nodeId] = String(args.only).split('/');
+    const date = args.date || monday;
+    const vs = await site.verses(slug);
+    const v = vs.find(x => x.nodeId === nodeId);
+    if (!v) throw new Error(`node ${nodeId} not found in ${slug}`);
+    const books = await site.books();
+    const words = await site.words(slug, nodeId);
+    const d = new Date(date + 'T00:00:00Z');
+    const day = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][d.getUTCDay()];
+    p = { items: [{ kind: 'verse', slug, book: displayName(slug, books.find(b => b.slug === slug) || {}), nodeId, ref: refOf(v), dev: v.dev, iast: v.iast, en: v.en, hi: v.hi, contentId: v.contentId, words, date, day, format: day === 'Sun' ? 'pada' : 'carousel' }] };
+    log(`single post: ${p.items[0].book} · ${p.items[0].ref} on ${date}`);
+  } else {
+    p = await plan({ monday, history, log });
+  }
   const rows = [];
   let postiz = null;
   if (doUpload) postiz = require('../lib/postiz');

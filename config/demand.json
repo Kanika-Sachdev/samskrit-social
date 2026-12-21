@@ -22,7 +22,10 @@
     "mandukya-upanishad": "Mandukya Upanishad"
   },
   "famous": {
-    "_note": "nodeIds to schedule before reading order. Filled by Kanika's 'famous' notes on the approval sheet, or by hand."
+    "_note": "nodeIds to schedule before reading order. Filled by Kanika's 'famous' notes on the approval sheet, or by hand.",
+    "vishnu-sahasranama": [
+      "cmx2ykzku000ju9x36buy771q"
+    ]
   },
   "calendar": [
     {

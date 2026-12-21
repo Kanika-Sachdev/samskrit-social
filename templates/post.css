@@ -77,4 +77,4 @@ body { font-family: "Fraunces", serif; -webkit-font-smoothing: antialiased; }
 .book .desc { font-family: "Fraunces", serif; font-weight: 300; font-size: 29px; line-height: 1.4; color: var(--ink); margin-top: 36px; font-variation-settings: "opsz" 32, "SOFT" 30; }
 .book .meta { font-family: "Inter", sans-serif; font-size: 21px; color: var(--quiet); margin-top: 28px; letter-spacing: 0.04em; }
 .book .meta b { color: var(--accent); font-weight: 600; }
-.dev .line { display: block; }
+.dev .line { display: block; text-wrap: balance; }

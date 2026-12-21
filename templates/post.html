@@ -81,7 +81,7 @@ function render(data) {
     let guard = 0;
     while (wraps() && guard++ < 30) {
       const fs = parseFloat(getComputedStyle(dev).fontSize);
-      if (fs <= (el.classList.contains('pin') ? 42 : 46)) break;
+      if (fs <= (el.classList.contains('pin') ? 38 : 44)) break;
       dev.style.fontSize = (fs - 2) + 'px';
     }
   });
