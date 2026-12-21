@@ -16,7 +16,13 @@ Owner since 21 Dec 2026: the social chat (Sachin's "No coordinator. We are going
 
 **Where things run.** Postiz key is a network secret on the Claude Code **Default** cloud environment, with POSTIZ_API_URL=https://postiz.samskritsamhita.org/api and POSTIZ_API_KEY=proxy-injected as variables and samskritsamhita.org, cdn.samskritsamhita.org on its allowlist. Scheduled tasks created from a chat inside the Project cannot see any of this, so the two tasks are created from a Code session on Default with the repo attached. Definitions: docs/scheduled-tasks.md in the repo (Friday 17:49 IST build, Monday 09:41 IST schedule; posts at 19:30 IST; history.json in the repo; approvals in the Google Sheet; emails to sachinn317 and thelearnerkanika from config/people.json).
 
-**Open:** Sachin to create the two tasks from the Code session (prompt given 21 Dec 16:37); share the sheet with Kanika as Editor; Sachin's yes on the review page. First build Fri 25 Dec, first posts Mon 28 Dec.
+**First post, 21 Dec 2026:** Vishnu Sahasranama dhyāna shloka (शुक्लाम्बरधरं), scheduled 18:30 IST on all four channels (Postiz ids: Instagram cmxx86aa2000fqz7cs3ujcob3, Facebook cmxx86aon000gqz7cnqwimkn4, Threads cmxx86b2m000hqz7c8enj35kw, Pinterest cmxx86bih000iqz7cprsksanu). Recorded in history.json. Report: claude/social-first-post.md.
+
+**Scheduled tasks (live):** "SS social: Friday build" trig_01XX9He7Z6Skfa3o8H2RFW4f (Fri 17:49 IST) and "SS social: Monday schedule" trig_01Kb9dFofu8YEnK6hfbE2Gzj (Mon 09:41 IST), both in the Default environment env_01JqLogPMevFd6dFigE2eUaX with Google Sheets and Gmail attached, auto permissions, push notifications on. They clone the repo fresh each run. The two tasks first made from the Code session (trig_01JbPpEUQ75gsALuYKD2FLYH, trig_011gMM5cAAAG68zrmWjYjAha) had no connectors and are paused. A full-path check (claude/social-full-path-check.md) passed: clone, Postiz four channels, site, CDN, Sheets, Gmail.
+
+**Reels (trial, 21 Dec):** scripts/render-reel.js + templates/reel.html render "the verse, written" (pāda by pāda, IAST, meaning, end card) over a ping-pong looped background, 9:16, about 23 s. Three Higgsfield backgrounds made (manuscript, banyan, river; lamp flame was refused), 269 credits left; Sachin is cancelling Higgsfield next month. Downloading them needs d8j0ntlcm91z4.cloudfront.net allowed, or Sachin attaches the files. Not yet in the weekly pipeline.
+
+**Open:** share the sheet with Kanika as Editor. First weekly build Fri 25 Dec, first scheduled week Mon 28 Dec.
 
 ---
 
