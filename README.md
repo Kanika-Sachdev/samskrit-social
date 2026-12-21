@@ -28,7 +28,7 @@ Nothing here writes to the site. Nothing here contains a secret: keys come from 
 - New on the shelf: book card when a checked book first appears.
 
 ## Environment
-- `POSTIZ_API_KEY`, `POSTIZ_API_URL` (self-hosted: https://postiz.samskritsamhita.org/api/public/v1).
+- `POSTIZ_API_KEY`, `POSTIZ_API_URL` (self-hosted: `https://postiz.samskritsamhita.org/api`; the CLI appends `/public/v1` itself). In cloud sessions the CLI needs `NODE_USE_ENV_PROXY=1`, which lib/postiz.js sets.
 - `CHROMIUM_PATH` optional; defaults to the Playwright chromium in /opt/pw-browsers.
 - Network must reach samskritsamhita.org, cdn.samskritsamhita.org and postiz.samskritsamhita.org.
 
