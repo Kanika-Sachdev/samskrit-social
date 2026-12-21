@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="sa">
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="post.css">
+<style>
+  html, body { margin: 0; background: transparent; }
+  .layer { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+  .shade { background:
+      linear-gradient(180deg, rgba(12,14,28,.70) 0%, rgba(12,14,28,.38) 22%, rgba(12,14,28,.50) 50%, rgba(12,14,28,.72) 78%, rgba(12,14,28,.86) 100%); }
+  .abs { position: absolute; left: 96px; right: 96px; }
+  .label { top: 300px; font-family: "Inter", sans-serif; font-weight: 600; font-size: 25px; letter-spacing: .22em; text-transform: uppercase; color: #EEC04B; }
+  .label .rule { margin-top: 22px; height: 1px; background: rgba(238,192,75,.45); }
+  .pada { font-family: "Tiro", serif; font-size: 74px; line-height: 1.3; color: #F5F0E8; text-shadow: 0 2px 18px rgba(0,0,0,.55); }
+  .pada .danda { color: #EEC04B; }
+  .pada .endmark { display: inline-block; height: .62em; margin-left: .25em; vertical-align: -.02em; }
+  .pada .endmark path { fill: #EEC04B; }
+  .iast { font-family: "Tiro", serif; font-style: italic; font-size: 33px; line-height: 1.5; color: rgba(245,240,232,.78); text-shadow: 0 2px 12px rgba(0,0,0,.6); }
+  .meaning { font-family: "Fraunces", serif; font-weight: 300; font-size: 44px; line-height: 1.32; color: #F5F0E8; text-shadow: 0 2px 14px rgba(0,0,0,.6); }
+  .end { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: rgba(19,23,41,.86); }
+  .end svg { height: 150px; width: auto; }
+  .end svg path { fill: #AE1B1A; }
+  .end .t1 { margin-top: 56px; font-family: "Fraunces", serif; font-weight: 300; font-size: 54px; color: #F5F0E8; }
+  .end .t2 { margin-top: 22px; font-family: "Inter", sans-serif; font-weight: 600; font-size: 30px; letter-spacing: .12em; color: #EEC04B; }
+  .end .t3 { margin-top: 18px; font-family: "Inter", sans-serif; font-size: 26px; color: rgba(245,240,232,.7); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const MARK = '<svg viewBox="0 0 62 120" xmlns="http://www.w3.org/2000/svg"><path d="M0 11.55L20 0C18.8 40 18.8 76.15 20 108.45L0 120C1.2 83.8467 1.2 47.6967 0 11.55Z"/><path d="M42 11.55L62 0C60.8 40 60.8 76.15 62 108.45L42 120C43.2 83.8467 43.2 47.6967 42 11.55Z"/></svg>';
+const END = MARK.replace('<svg ', '<svg class="endmark" ');
+const esc = s => String(s == null ? '' : s).normalize('NFC').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+
+// Split a verse line into two pādas at the word boundary nearest the middle.
+function halves(line) {
+  const words = line.trim().split(/\s+/);
+  if (words.length < 2) return [line.trim()];
+  const total = line.length; let best = 1, bestD = 1e9, acc = 0;
+  for (let i = 1; i < words.length; i++) { acc += words[i - 1].length + 1; const d = Math.abs(acc - total / 2); if (d < bestD) { bestD = d; best = i; } }
+  return [words.slice(0, best).join(' '), words.slice(best).join(' ')];
+}
+function padas(dev) {
+  const lines = dev.replace(/॥\s*[०-९0-9]+\s*॥/g, '॥').split(/\n+/).map(s => s.trim()).filter(Boolean);
+  const out = [];
+  lines.forEach(l => halves(l).forEach(h => out.push(h)));
+  return out.map(p => esc(p).replace(/\s*।\s*$/, '\u00a0<span class="danda">।</span>').replace(/\s*॥\s*$/, END));
+}
+
+// data: { label, dev, iast, en, top } ; returns ids of layers rendered.
+window.__render = (data) => {
+  const root = document.getElementById('root');
+  const ps = padas(data.dev);
+  const iast = esc(data.iast).replace(/\|\|?\s*\d+\s*\|\|?/g, '').replace(/\s*\|+\s*$/gm, '').split(/\n+/).filter(Boolean).join('<br>');
+  const L = [];
+  L.push(['shade', '<div class="layer shade"></div>']);
+  L.push(['label', `<div class="layer"><div class="abs label">${esc(data.label)}<div class="rule"></div></div></div>`]);
+  const top0 = data.top || 560, step = 112;
+  ps.forEach((p, i) => L.push([`pada${i}`, `<div class="layer"><div class="abs pada" style="top:${top0 + i * step}px">${p}</div></div>`]));
+  const yI = top0 + ps.length * step + 40;
+  L.push(['iast', `<div class="layer"><div class="abs iast" style="top:${yI}px">${iast}</div></div>`]);
+  L.push(['meaning', `<div class="layer"><div class="abs meaning" style="top:${yI + 150}px">${esc(data.en)}</div></div>`]);
+  L.push(['end', `<div class="layer"><div class="end">${MARK}<div class="t1">Read it word by word</div><div class="t2">SAMSKRITSAMHITA.ORG</div><div class="t3">Free · Sanskrit, English, Hindi</div></div></div>`]);
+  root.innerHTML = L.map(([id, html]) => `<section id="${id}">${html}</section>`).join('');
+  // Shrink the meaning if it would run into the bottom safe zone (above 1560px).
+  const m = document.querySelector('#meaning .meaning');
+  const lay = m.closest('.layer'); const bottom = () => m.getBoundingClientRect().bottom - lay.getBoundingClientRect().top;
+  let g = 0; while (bottom() > 1540 && g++ < 30) m.style.fontSize = (parseFloat(getComputedStyle(m).fontSize) * 0.95) + 'px';
+  return { layers: L.map(x => x[0]), padas: ps.length };
+};
+</script>
+</body>
+</html>
