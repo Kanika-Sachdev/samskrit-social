@@ -17,6 +17,8 @@ if (args.approved) {
   else approved = String(args.approved).split(',').map(s => s.trim()).filter(Boolean);
 }
 const live = !!args.live;
+const enabled = (() => { try { return JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'config', 'channels.json'), 'utf8')); } catch { return {}; } })();
+const on = (ch) => enabled[ch] !== false;
 const timeUtc = args.time || '14:00'; // 19:30 IST
 const log = (m) => console.error('[schedule] ' + m);
 
@@ -52,10 +54,10 @@ async function loadConfig() {
     const when = `${r.date}T${timeUtc}:00Z`;
     const ids = [];
     const tryPost = async (name, fn) => { try { const res = await fn(); const id = (res && (res.id || (res[0] && res[0].id) || (res.postId))) || JSON.stringify(res).slice(0, 60); ids.push(`${name}:${id}`); log(`${r.date} ${name} ok`); } catch (e) { ids.push(`${name}:ERROR ${e.message.slice(0, 120)}`); log(`${r.date} ${name} FAILED ${e.message}`); } };
-    if (cfg.channels.instagram) await tryPost('instagram', () => postiz.createPost({ content: r.captions.feed, mediaUrls: r.media.feed, integrationId: cfg.channels.instagram, date: when, settings: { post_type: 'post' }, draft: !live }));
-    if (cfg.channels.facebook) await tryPost('facebook', () => postiz.createPost({ content: r.captions.facebook, mediaUrls: r.media.feed, integrationId: cfg.channels.facebook, date: when, draft: !live }));
-    if (cfg.channels.threads) await tryPost('threads', () => postiz.createPost({ content: r.captions.threads, mediaUrls: r.media.thread.slice(0, 1), integrationId: cfg.channels.threads, date: when, draft: !live }));
-    if (cfg.channels.pinterest) {
+    if (cfg.channels.instagram && on('instagram')) await tryPost('instagram', () => postiz.createPost({ content: r.captions.feed, mediaUrls: r.media.feed, integrationId: cfg.channels.instagram, date: when, settings: { post_type: 'post' }, draft: !live }));
+    if (cfg.channels.facebook && on('facebook')) await tryPost('facebook', () => postiz.createPost({ content: r.captions.facebook, mediaUrls: r.media.feed, integrationId: cfg.channels.facebook, date: when, draft: !live }));
+    if (cfg.channels.threads && on('threads')) await tryPost('threads', () => postiz.createPost({ content: r.captions.threads, mediaUrls: r.media.thread.slice(0, 1), integrationId: cfg.channels.threads, date: when, draft: !live }));
+    if (cfg.channels.pinterest && on('pinterest')) {
       const boardId = cfg.boards && (cfg.boards[r.captions.board] || Object.values(cfg.boards)[0]);
       await tryPost('pinterest', () => postiz.createPost({ content: r.captions.pin.description, mediaUrls: r.media.pin.slice(0, 1), integrationId: cfg.channels.pinterest, date: when, settings: { title: r.captions.pin.title, link: r.captions.pin.link, board: boardId }, draft: !live }));
     }

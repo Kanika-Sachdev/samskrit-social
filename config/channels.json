@@ -1,0 +1,7 @@
+{
+  "_note": "Channels the Monday run posts to. Pinterest is off until the Pinterest app has Standard access: with Trial access Pinterest refuses to create public Pins (21 Dec 2026).",
+  "instagram": true,
+  "facebook": true,
+  "threads": true,
+  "pinterest": false
+}
