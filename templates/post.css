@@ -1,0 +1,80 @@
+/* Samskrit Samhita social templates. Brand: see claude/brand-identity-v1.md */
+@font-face { font-family: "Tiro"; src: url("../node_modules/@fontsource/tiro-devanagari-sanskrit/files/tiro-devanagari-sanskrit-devanagari-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF; }
+@font-face { font-family: "Tiro"; src: url("../node_modules/@fontsource/tiro-devanagari-sanskrit/files/tiro-devanagari-sanskrit-latin-ext-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Tiro"; src: url("../node_modules/@fontsource/tiro-devanagari-sanskrit/files/tiro-devanagari-sanskrit-latin-400-normal.woff2") format("woff2"); font-weight: 400; font-style: normal; }
+@font-face { font-family: "Tiro"; src: url("../node_modules/@fontsource/tiro-devanagari-sanskrit/files/tiro-devanagari-sanskrit-latin-ext-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Tiro"; src: url("../node_modules/@fontsource/tiro-devanagari-sanskrit/files/tiro-devanagari-sanskrit-latin-400-italic.woff2") format("woff2"); font-weight: 400; font-style: italic; }
+@font-face { font-family: "Fraunces"; src: url("../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-ext-full-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Fraunces"; src: url("../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-full-normal.woff2") format("woff2"); font-weight: 100 900; font-style: normal; }
+@font-face { font-family: "Fraunces"; src: url("../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-ext-full-italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Fraunces"; src: url("../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-full-italic.woff2") format("woff2"); font-weight: 100 900; font-style: italic; }
+@font-face { font-family: "Inter"; src: url("../node_modules/@fontsource-variable/inter/files/inter-latin-ext-wght-normal.woff2") format("woff2"); font-weight: 100 900; unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: "Inter"; src: url("../node_modules/@fontsource-variable/inter/files/inter-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+
+:root {
+  --red: #AE1B1A; --deep: #8A1514; --gold: #EEC04B; --midnight: #1A1F3C; --night: #131729;
+  --parchment: #F5F0E8; --paper: #F9F8F5; --blush: #FDF3F3; --rose: #F0D0D0; --stone: #6B645A; --banyan: #2F5D50;
+  --ink: var(--midnight); --quiet: var(--stone); --accent: var(--red); --rule: rgba(26, 31, 60, 0.14); --bg: var(--parchment);
+  --pad: 72px; --u: 1px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #ddd; }
+body { font-family: "Fraunces", serif; -webkit-font-smoothing: antialiased; }
+
+.slide { position: relative; width: 1080px; height: 1350px; background: var(--bg); color: var(--ink); overflow: hidden; display: flex; flex-direction: column; padding: var(--pad); }
+.slide.story { height: 1920px; }
+.slide.pin { width: 1000px; height: 1500px; }
+.slide.square { height: 1080px; }
+.slide.dark { --bg: var(--midnight); --ink: #ffffff; --quiet: rgba(255,255,255,0.72); --accent: var(--gold); --rule: rgba(255,255,255,0.18); }
+.slide.red { --bg: var(--red); --ink: var(--parchment); --quiet: rgba(245,240,232,0.78); --accent: var(--parchment); --rule: rgba(245,240,232,0.25); }
+.slide.banyan { --bg: var(--banyan); --ink: #ffffff; --quiet: rgba(255,255,255,0.72); --accent: var(--gold); --rule: rgba(255,255,255,0.18); }
+
+.label { font-family: "Inter", sans-serif; font-weight: 600; font-size: 21px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+.label .sep { opacity: 0.55; margin: 0 0.5em; }
+.rule { height: 1px; background: var(--rule); margin-top: 22px; }
+.body { flex: 1; display: flex; flex-direction: column; justify-content: center; min-height: 0; }
+.footer { display: flex; align-items: center; justify-content: space-between; font-family: "Inter", sans-serif; font-size: 21px; color: var(--quiet); }
+.footer .site { display: flex; align-items: center; gap: 14px; }
+.footer .cta { color: var(--accent); font-weight: 600; }
+.footer .count { color: var(--quiet); letter-spacing: 0.08em; }
+.mark { display: inline-block; height: 30px; width: auto; }
+.mark path { fill: var(--accent); }
+
+/* verse */
+.dev { font-family: "Tiro", serif; font-size: 66px; line-height: 1.5; color: var(--ink); letter-spacing: 0.005em; }
+.dev .danda { color: var(--accent); }
+.dev .endmark { display: inline-block; height: 0.62em; width: auto; margin-left: 0.28em; vertical-align: -0.02em; }
+.dev .endmark path { fill: var(--accent); }
+.iast { font-family: "Tiro", serif; font-style: italic; font-size: 28px; line-height: 1.5; color: var(--quiet); margin-top: 36px; }
+.meaning { font-family: "Fraunces", serif; font-weight: 300; font-size: 44px; line-height: 1.32; color: var(--ink); margin-top: 44px; font-variation-settings: "opsz" 48, "SOFT" 30; }
+.meaning.big { font-size: 54px; line-height: 1.28; }
+.hindi { font-family: "Tiro", serif; font-size: 40px; line-height: 1.55; color: var(--ink); margin-top: 40px; }
+.hindi.quiet { color: var(--quiet); font-size: 34px; }
+
+/* words */
+.words { display: flex; flex-direction: column; }
+.word { display: grid; grid-template-columns: 420px 1fr; gap: 32px; align-items: baseline; padding: 26px 0; border-bottom: 1px solid var(--rule); }
+.word:last-child { border-bottom: 0; }
+.word .w { font-family: "Tiro", serif; font-size: 46px; line-height: 1.25; color: var(--ink); overflow-wrap: anywhere; }
+.word .r { font-family: "Tiro", serif; font-style: italic; font-size: 21px; color: var(--quiet); line-height: 1.3; }
+.word .m { font-family: "Fraunces", serif; font-weight: 400; font-size: 29px; line-height: 1.3; color: var(--ink); margin-top: 4px; font-variation-settings: "opsz" 24; }
+.word .mh { font-family: "Tiro", serif; font-size: 26px; line-height: 1.4; color: var(--quiet); margin-top: 6px; }
+
+/* closing */
+.close .bigmark { height: 92px; width: auto; }
+.close .bigmark path { fill: var(--accent); }
+.close h1 { font-family: "Fraunces", serif; font-weight: 300; font-size: 72px; line-height: 1.15; margin-top: 42px; font-variation-settings: "opsz" 72, "SOFT" 40; }
+.close p { font-family: "Fraunces", serif; font-weight: 300; font-size: 32px; line-height: 1.4; color: var(--quiet); margin-top: 26px; }
+.close .link { font-family: "Inter", sans-serif; font-weight: 600; font-size: 24px; color: var(--accent); margin-top: 40px; letter-spacing: 0.02em; }
+
+/* book */
+.book { display: grid; grid-template-columns: 360px 1fr; gap: 56px; align-items: center; }
+.book .cover { width: 360px; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 6px; box-shadow: 0 24px 60px rgba(0,0,0,0.35); display: block; }
+.book .text { min-width: 0; }
+.book.nocover { display: block; }
+.book .title-dev { font-family: "Tiro", serif; font-size: 64px; line-height: 1.3; }
+.book .title-en { font-family: "Inter", sans-serif; font-weight: 600; font-size: 22px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--quiet); margin-top: 10px; }
+.book .desc { font-family: "Fraunces", serif; font-weight: 300; font-size: 29px; line-height: 1.4; color: var(--ink); margin-top: 36px; font-variation-settings: "opsz" 32, "SOFT" 30; }
+.book .meta { font-family: "Inter", sans-serif; font-size: 21px; color: var(--quiet); margin-top: 28px; letter-spacing: 0.04em; }
+.book .meta b { color: var(--accent); font-weight: 600; }
+.dev .line { display: block; }

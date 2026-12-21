@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Samskrit Samhita post</title>
+<link rel="stylesheet" href="post.css">
+<style>body { padding: 24px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start; }</style>
+</head>
+<body>
+<script>
+// Renders window.__DATA__ = { size: 'feed'|'pin'|'story'|'square', slides: [ {type, ...} ] }
+// Slide types: verse, words, meaning, close, book, card (verse+meaning on one slide).
+const MARK = '<svg class="mark" viewBox="0 0 62 120" xmlns="http://www.w3.org/2000/svg"><path d="M0 11.55L20 0C18.8 40 18.8 76.15 20 108.45L0 120C1.2 83.8467 1.2 47.6967 0 11.55Z"/><path d="M42 11.55L62 0C60.8 40 60.8 76.15 62 108.45L42 120C43.2 83.8467 43.2 47.6967 42 11.55Z"/></svg>';
+const END = MARK.replace('class="mark"', 'class="endmark"');
+const BIG = MARK.replace('class="mark"', 'class="bigmark"');
+const esc = s => String(s == null ? '' : s).normalize('NFC').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+
+function devHtml(text) {
+  // Keep the poet's line breaks. Strip the trailing verse number "॥१॥" and replace the final danda with the mark.
+  let t = String(text || '').trim();
+  t = t.replace(/\s*॥\s*[०-९0-9]+\s*॥\s*$/, ' ॥');
+  const lines = t.split(/\n+/).map(l => l.trim()).filter(Boolean);
+  const last = lines.length - 1;
+  return lines.map((l, i) => {
+    let h = esc(l).replace(/\s*।/g, '\u00a0<span class="danda">।</span>').replace(/\s*॥/g, '\u00a0॥');
+    if (i === last) h = h.replace(/\s*(<span class="danda">)?॥(<\/span>)?\s*$/, '') + END;
+    return `<span class="line">${h}</span>`;
+  }).join('');
+}
+function iastClean(text) {
+  // Drop the "||1||" verse number and the "|" half-verse markers; keep the poet's line breaks.
+  return String(text || '').trim().replace(/\s*\|\|\s*\d+\s*\|\|\s*$/, '').split(/\n+/).map(l => esc(l.trim().replace(/\s*\|+\s*$/, ''))).filter(Boolean).join('<br>');
+}
+function footer(d, extra) {
+  return `<div class="footer"><div class="site">${MARK}<span>samskritsamhita.org</span></div>${extra || `<div class="cta">${esc(d.cta || 'Read it in context')} &rarr;</div>`}</div>`;
+}
+function label(parts) {
+  return `<div class="label">${parts.filter(Boolean).map(esc).join('<span class="sep">&middot;</span>')}</div><div class="rule"></div>`;
+}
+function slide(cls, inner) {
+  const el = document.createElement('section');
+  el.className = 'slide ' + cls;
+  el.innerHTML = inner;
+  document.body.appendChild(el);
+  return el;
+}
+
+function render(data) {
+  document.body.innerHTML = '';
+  const size = data.size || 'feed';
+  const sizeCls = { feed: '', pin: 'pin', story: 'story', square: 'square' }[size] || '';
+  const els = [];
+  data.slides.forEach((s, i) => {
+    const ground = s.ground || '';
+    const cls = [sizeCls, ground].join(' ');
+    const n = data.slides.length;
+    const count = n > 1 ? `<div class="count">${i + 1} / ${n}</div>` : '';
+    let inner = '';
+    if (s.type === 'verse') {
+      inner = label([s.book, s.ref]) + `<div class="body"><div class="dev">${devHtml(s.dev)}</div><div class="iast">${iastClean(s.iast)}</div>${s.meaning ? `<div class="meaning">${esc(s.meaning)}</div>` : ''}</div>` + footer(s, n > 1 ? `<div class="cta">Swipe &rarr;</div>` : null);
+    } else if (s.type === 'card') {
+      inner = label([s.book, s.ref]) + `<div class="body"><div class="dev">${devHtml(s.dev)}</div><div class="iast">${iastClean(s.iast)}</div><div class="meaning">${esc(s.meaning)}</div>${s.hindi ? `<div class="hindi quiet">${esc(s.hindi)}</div>` : ''}</div>` + footer(s);
+    } else if (s.type === 'words') {
+      const rows = s.words.map(w => `<div class="word"><div class="w">${esc(w.dev)}</div><div><div class="r">${esc(w.roman || '')}</div><div class="m">${esc(w.en || '')}</div>${w.hi ? `<div class="mh">${esc(w.hi)}</div>` : ''}</div></div>`).join('');
+      inner = label([s.series || 'Pada by Pada', 'word by word']) + `<div class="body"><div class="words">${rows}</div></div>` + footer(s, count);
+    } else if (s.type === 'meaning') {
+      inner = label([s.book, s.ref]) + `<div class="body"><div class="meaning big">${esc(s.meaning)}</div>${s.hindi ? `<div class="hindi">${esc(s.hindi)}</div>` : ''}</div>` + footer(s, n > 1 && !s.last ? count : null);
+    } else if (s.type === 'close') {
+      inner = `<div class="body close">${BIG}<h1>${esc(s.title || 'Read it in context.')}</h1><p>${esc(s.text || 'The whole text, word by word, free in the library.')}</p><div class="link">samskritsamhita.org &middot; link in bio</div></div>` + footer(s, count);
+    } else if (s.type === 'book') {
+      inner = label([s.series || 'New on the shelf']) + `<div class="body book${s.cover ? '' : ' nocover'}">${s.cover ? `<img class="cover" src="${esc(s.cover)}" alt="">` : ''}<div class="text"><div class="title-dev">${esc(s.title)}</div><div class="title-en">${esc(s.titleEn)}${s.author ? ' &middot; ' + esc(s.author) : ''}</div><div class="desc">${esc(s.desc)}</div><div class="meta">${esc(s.meta || '')}</div></div></div>` + footer({ cta: s.cta || 'Read it free' });
+    }
+    els.push(slide(cls, inner));
+  });
+  // Fit 1: each poem line on one row where possible (floor 46px), so the metre reads.
+  els.forEach(el => {
+    const dev = el.querySelector('.dev');
+    if (!dev) return;
+    const lines = [...dev.querySelectorAll('.line')];
+    const wraps = () => lines.some(l => { const r = l.getClientRects(); return r.length > 1; });
+    let guard = 0;
+    while (wraps() && guard++ < 30) {
+      const fs = parseFloat(getComputedStyle(dev).fontSize);
+      if (fs <= (el.classList.contains('pin') ? 42 : 46)) break;
+      dev.style.fontSize = (fs - 2) + 'px';
+    }
+  });
+  // Fit 2: shrink the big text until the body fits its box.
+  els.forEach(el => {
+    const body = el.querySelector('.body');
+    if (!body) return;
+    const grow = [...el.querySelectorAll('.dev, .meaning, .hindi, .iast, .word .w, .word .m, .word .mh, .word .r, .desc, .title-dev, h1, p')];
+    let guard = 0;
+    while (body.scrollHeight > body.clientHeight + 1 && guard++ < 40) {
+      grow.forEach(g => { const fs = parseFloat(getComputedStyle(g).fontSize); g.style.fontSize = (fs * 0.95) + 'px'; });
+      el.querySelectorAll('.word').forEach(w => { const p = parseFloat(getComputedStyle(w).paddingTop); w.style.paddingTop = w.style.paddingBottom = Math.max(10, p * 0.9) + 'px'; });
+    }
+  });
+  return els.length;
+}
+window.__render = render;
+if (window.__DATA__) render(window.__DATA__);
+</script>
+</body>
+</html>

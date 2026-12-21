@@ -1,0 +1,38 @@
+{
+  "vivek1": {
+    "slug": "vivekachudamani", "nodeId": "cmx03rbs40001u9p9ydd1adhw", "book": "Vivekachudamani", "ref": "Shloka 1",
+    "dev": "सर्ववेदान्तसिद्धान्तगोचरं तमगोचरम् ।\nगोविन्दं परमानन्दं सद्गुरुं प्रणतोऽस्म्यहम् ॥१॥",
+    "iast": "sarvavedāntasiddhāntagocaraṃ tamagocaram |\ngovindaṃ paramānandaṃ sadguruṃ praṇato'smyaham ||1||",
+    "en": "I bow to Govinda, the true teacher, who is supreme bliss, who is known through the settled teachings of all Vedānta, and who is yet beyond perception.",
+    "hi": "मैं उन सद्गुरु गोविन्द को प्रणाम करता हूँ, जो परम आनन्द स्वरूप हैं, जो समस्त वेदान्त के सिद्धान्तों से जाने जाते हैं और फिर भी अगोचर हैं।",
+    "words": [
+      {"dev": "सर्ववेदान्तसिद्धान्तगोचरं", "roman": "sarvavedāntasiddhāntagocaraṃ", "en": "known through the teachings of all Vedānta", "hi": "समस्त वेदान्त के सिद्धान्तों से ज्ञेय"},
+      {"dev": "तमगोचरम्", "roman": "tamagocaram", "en": "him who is beyond perception", "hi": "उन अगोचर को"},
+      {"dev": "गोविन्दं", "roman": "govindaṃ", "en": "Govinda", "hi": "गोविन्द को"},
+      {"dev": "परमानन्दं", "roman": "paramānandaṃ", "en": "who is supreme bliss", "hi": "परम आनन्द स्वरूप"},
+      {"dev": "सद्गुरुं", "roman": "sadguruṃ", "en": "to the true teacher", "hi": "सद्गुरु को"},
+      {"dev": "प्रणतोऽस्म्यहम्", "roman": "praṇato'smyaham", "en": "I bow", "hi": "मैं प्रणाम करता हूँ"}
+    ]
+  },
+  "kp1": {
+    "slug": "kavya-prakash", "nodeId": "cmximr6ze000lu9uomb2becjs", "book": "Kavyaprakasha", "ref": "Ullasa 1 · Karika 1",
+    "dev": "नियतिकृतनियमरहितां ह्लादैकमयीमनन्यपरतन्त्राम् ।\nनवरसरुचिरां निर्मितिमादधती भारती कवेर्जयति ॥१॥",
+    "iast": "niyatikṛtaniyamarahitāṃ hlādaikamayīmananyaparatantrām |\nnavarasarucirāṃ nirmitimādadhatī bhāratī kaverjayati ||1||",
+    "en": "Victorious is the speech of the poet, which brings forth a creation free from the laws made by Destiny, made of delight alone, dependent on nothing else, and charming with the nine rasas, the aesthetic flavours.",
+    "hi": "कवि की वाणी विजयी है, जो ऐसी सृष्टि रचती है जो नियति द्वारा बनाए गए नियमों से रहित है, केवल आनन्दमयी है, किसी अन्य के अधीन नहीं है और नौ रसों से मनोहर है।",
+    "words": [
+      {"dev": "नियतिकृतनियमरहितां", "roman": "niyatikṛtaniyamarahitāṃ", "en": "free from the laws made by Destiny", "hi": "नियति द्वारा बनाए नियमों से रहित"},
+      {"dev": "ह्लादैकमयीमनन्यपरतन्त्राम्", "roman": "hlādaikamayīmananyaparatantrām", "en": "made of delight alone, dependent on nothing else", "hi": "केवल आनन्दमयी, किसी अन्य के अधीन नहीं"},
+      {"dev": "नवरसरुचिरां", "roman": "navarasarucirāṃ", "en": "charming with the nine rasas", "hi": "नौ रसों से मनोहर"},
+      {"dev": "निर्मितिमादधती", "roman": "nirmitimādadhatī", "en": "bringing forth a creation", "hi": "सृष्टि रचती हुई"},
+      {"dev": "भारती", "roman": "bhāratī", "en": "speech", "hi": "वाणी"},
+      {"dev": "कवेर्जयति", "roman": "kaverjayati", "en": "of the poet, is victorious", "hi": "कवि की, विजयी है"}
+    ]
+  },
+  "kpBook": {
+    "slug": "kavya-prakash", "title": "काव्यप्रकाशः", "titleEn": "Kavya Prakash", "author": "Mammaṭa",
+    "desc": "The Kāvyaprakāśa of Mammaṭa (about the 11th century CE), the standard textbook of Sanskrit poetics: 142 kārikās in ten ullāsas on the nature of poetry, suggestion (dhvani), qualities, faults and figures of speech. Each kārikā has the Sanskrit text, word meanings, and English and Hindi translations.",
+    "descHi": "मम्मट (लगभग 11वीं शताब्दी ई.) का काव्यप्रकाश, संस्कृत काव्यशास्त्र का प्रमुख ग्रन्थ: दस उल्लासों में 142 कारिकाएँ, जिनमें काव्य का स्वरूप, ध्वनि, गुण, दोष और अलंकारों का विवेचन है। प्रत्येक कारिका के साथ मूल संस्कृत, शब्दार्थ तथा हिन्दी और अंग्रेज़ी अनुवाद।",
+    "cover": "https://cdn.samskritsamhita.org/1797144232922-3cafic7hjwk.jpg", "total": 142, "verseLabel": "Karika"
+  }
+}

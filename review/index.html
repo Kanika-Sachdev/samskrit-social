@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Social posts for review</title>
+<meta name="claude:search" content="Review page for the first Samskrit Samhita social media posts: a daily verse carousel, a Sunday Pada by Pada carousel, a Pinterest card and a New on the shelf book card, with the fixed caption template. Kanika reads it, checks the Sanskrit and the design, and replies yes or with changes.">
+<style>
+:root{--red:#AE1B1A;--gold:#EEC04B;--midnight:#1A1F3C;--parchment:#F5F0E8;--stone:#6B645A;--bg:#F9F8F5;--ink:#1A1F3C;--card:#fff;--line:rgba(26,31,60,.12)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#131729;--ink:#F5F0E8;--card:#1A1F3C;--line:rgba(255,255,255,.14);--stone:#b8b1a6}}
+:root[data-theme="dark"]{--bg:#131729;--ink:#F5F0E8;--card:#1A1F3C;--line:rgba(255,255,255,.14);--stone:#b8b1a6}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Georgia,"Times New Roman",serif;padding:0 16px 64px}
+main{max-width:1040px;margin:0 auto}h1{font-weight:400;font-size:34px;margin:40px 0 6px}h2{font-weight:400;font-size:24px;margin:48px 0 10px}
+.lede{color:var(--stone);margin:0 0 8px}.label{font:600 12px/1 system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--red)}
+.row{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:8px 0 14px}.row img{scroll-snap-align:start;width:min(300px,78vw);border-radius:6px;box-shadow:0 8px 30px rgba(0,0,0,.18);flex:0 0 auto}
+pre{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;white-space:pre-wrap;font:15px/1.5 ui-monospace,Menlo,monospace}
+ul{padding-left:22px}li{margin:6px 0}.q{background:var(--card);border-left:3px solid var(--gold);padding:12px 16px;border-radius:0 8px 8px 0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<p class="label" style="margin-top:40px">Samskrit Samhita · social media</p>
+<h1>The first posts, for Kanika</h1>
+<p class="lede">Three kinds of post the machine will make from the checked books. Everything on the slides comes from the site: the verse, the IAST, the English and Hindi meanings, and the word-by-word meanings from the pop-ups. No one retyped any Sanskrit. Swipe each row sideways.</p>
+
+<h2>1. Daily carousel (Monday to Saturday)</h2>
+<p class="lede">Vivekachudamani, Shloka 1. Slide 1 the verse, slide 2 the words, slide 3 the meaning. Instagram and Facebook.</p>
+<div class="row"><img src="img/vivek1-daily-01.jpg" alt="Verse slide"><img src="img/vivek1-daily-02.jpg" alt="Word by word slide"><img src="img/vivek1-daily-03.jpg" alt="Meaning slide"></div>
+
+<h2>2. Sunday: Pada by Pada</h2>
+<p class="lede">Kavyaprakasha, Ullasa 1, Karika 1. The same, plus a closing slide.</p>
+<div class="row"><img src="img/kp1-pada-01.jpg" alt="Verse slide"><img src="img/kp1-pada-02.jpg" alt="Word by word slide"><img src="img/kp1-pada-03.jpg" alt="Meaning slide"><img src="img/kp1-pada-04.jpg" alt="Closing slide"></div>
+
+<h2>3. Pinterest card and the book card</h2>
+<p class="lede">Left: the single card that goes to Pinterest and Threads (verse, IAST, both meanings). Right: "New on the shelf", posted once when a checked book goes live.</p>
+<div class="row"><img src="img/vivek1-pin-01.jpg" alt="Pinterest card"><img src="img/kp-book-01.jpg" alt="Book card"></div>
+
+<h2>The caption (fixed template)</h2>
+<p class="lede">The same shape every day. Only the verse, meanings and link change. Instagram and Facebook:</p>
+<pre id="cap-feed"></pre>
+<p class="lede">Threads (shorter, the link is clickable):</p>
+<pre id="cap-threads"></pre>
+<p class="lede">Pinterest pin title and description:</p>
+<pre id="cap-pin"></pre>
+
+<h2>What to check</h2>
+<div class="q">
+<ul>
+<li>Does the Sanskrit read correctly on the slides: conjuncts, the daṇḍa, the verse number dropped and the ॥ mark in its place?</li>
+<li>Is the word-by-word slide right to show as it is, taken straight from the pop-ups?</li>
+<li>The Hindi line under the English meaning: keep it on the slide, or caption only?</li>
+<li>The caption wording: "Read it word by word" and "Read it free". Change anything you like; it is one template.</li>
+<li>Anything on the design: sizes, the red daṇḍa, the grey IAST, the closing slide.</li>
+</ul>
+</div>
+<p class="lede">Reply with a yes, or the changes, and the first week goes to the approval sheet on Friday 25 December.</p>
+</main>
+<script>
+const caps = {"feed":"Vivekachudamani · Shloka 1\n\nसर्ववेदान्तसिद्धान्तगोचरं तमगोचरम् ।\nगोविन्दं परमानन्दं सद्गुरुं प्रणतोऽस्म्यहम् ॥१॥\n\nI bow to Govinda, the true teacher, who is supreme bliss, who is known through the settled teachings of all Vedānta, and who is yet beyond perception.\n\nमैं उन सद्गुरु गोविन्द को प्रणाम करता हूँ, जो परम आनन्द स्वरूप हैं, जो समस्त वेदान्त के सिद्धान्तों से जाने जाते हैं और फिर भी अगोचर हैं।\n\nRead it word by word: https://samskritsamhita.org/book/vivekachudamani/node/cmx03rbs40001u9p9ydd1adhw\n\n#Sanskrit #Samskrit #SanskritLiterature #Vivekachudamani #संस्कृत","threads":"Vivekachudamani · Shloka 1\n\nसर्ववेदान्तसिद्धान्तगोचरं तमगोचरम् ।\nगोविन्दं परमानन्दं सद्गुरुं प्रणतोऽस्म्यहम् ॥१॥\n\nI bow to Govinda, the true teacher, who is supreme bliss, who is known through the settled teachings of all Vedānta, and who is yet beyond perception.\n\nRead it word by word: https://samskritsamhita.org/book/vivekachudamani/node/cmx03rbs40001u9p9ydd1adhw","pin":"Title: Vivekachudamani · Shloka 1 | Sanskrit verse with meaning\n\nसर्ववेदान्तसिद्धान्तगोचरं तमगोचरम् ।\nगोविन्दं परमानन्दं सद्गुरुं प्रणतोऽस्म्यहम् ॥१॥\n\nI bow to Govinda, the true teacher, who is supreme bliss, who is known through the settled teachings of all Vedānta, and who is yet beyond perception.\n\nSanskrit text, word by word, with English and Hindi meanings. Free at samskritsamhita.org."};
+for (const k of ['feed','threads','pin']) document.getElementById('cap-'+k).textContent = caps[k];
+</script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+{
+  "_note": "Book weights for the weekly rotation (claude/social-demand-research.md). Unknown checked books get weight 1. Weights set how often a book comes up; within a book, verses go in reading order unless listed in famous.",
+  "weights": {
+    "vivekachudamani": 3,
+    "vishnu-sahasranama": 3,
+    "arthashastra": 2,
+    "kavya-prakash": 1,
+    "dasharupaka": 1,
+    "natyashastra": 1,
+    "svapnavasavadattam": 1,
+    "tarkabhasha": 0.5,
+    "nyaya-siddhanta-muktavali": 0.5,
+    "isha-upanishad": 3,
+    "mandukya-upanishad": 2
+  },
+  "displayNames": {
+    "kavya-prakash": "Kavyaprakasha",
+    "arthashastra": "Arthashastra",
+    "vishnu-sahasranama": "Vishnu Sahasranama",
+    "nyaya-siddhanta-muktavali": "Nyaya Siddhanta Muktavali",
+    "isha-upanishad": "Isha Upanishad",
+    "mandukya-upanishad": "Mandukya Upanishad"
+  },
+  "famous": {
+    "_note": "nodeIds to schedule before reading order. Filled by Kanika's 'famous' notes on the approval sheet, or by hand."
+  },
+  "calendar": [
+    {
+      "date": "2027-01-14",
+      "name": "Makar Sankranti",
+      "prefer": [
+        "vishnu-sahasranama"
+      ]
+    },
+    {
+      "date": "2027-02-12",
+      "name": "Vasant Panchami",
+      "prefer": [
+        "kavya-prakash"
+      ],
+      "nodeIds": [
+        "cmximr6ze000lu9uomb2becjs"
+      ]
+    },
+    {
+      "date": "2027-03-06",
+      "name": "Maha Shivaratri",
+      "prefer": [
+        "vivekachudamani"
+      ]
+    },
+    {
+      "date": "2027-04-15",
+      "name": "Ram Navami",
+      "prefer": [
+        "vishnu-sahasranama"
+      ]
+    },
+    {
+      "date": "2027-07-19",
+      "name": "Guru Purnima",
+      "prefer": [
+        "vivekachudamani"
+      ]
+    }
+  ],
+  "_slugCheck": "isha-upanishad and mandukya-upanishad: slugs assumed; confirm against /api/books once the Upanishads go live (Thu/Fri 24-25 Dec per coordinator). Weights only apply to books that carry the checked marker."
+}
