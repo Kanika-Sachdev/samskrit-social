@@ -69,7 +69,7 @@ const EXEC = ['/opt/pw-browsers/chromium-1243/chrome-linux64/chrome'].find(p => 
   fc += `[${last}]fade=t=out:st=${(total - 0.6).toFixed(2)}:d=0.6,format=yuv420p[vout]`;
   const audio = args.audio ? ['-i', args.audio] : ['-f', 'lavfi', '-t', String(total), '-i', 'anullsrc=r=48000:cl=stereo'];
   const aIdx = order.length + 1;
-  const afilter = args.audio ? ['-filter:a', `atrim=0:${total},afade=t=in:d=1.5,afade=t=out:st=${(total - 2).toFixed(2)}:d=2`] : [];
+  const afilter = args.audio ? ['-filter:a', `atrim=0:${total},loudnorm=I=-20:TP=-2,afade=t=in:d=1.5,afade=t=out:st=${(total - 2).toFixed(2)}:d=2`] : [];
   fs.mkdirSync(path.dirname(out), { recursive: true });
   execFileSync('ffmpeg', ['-y', '-loglevel', 'error', ...inputs, ...audio, '-filter_complex', fc, '-map', '[vout]', '-map', `${aIdx}:a`, ...afilter,
     '-t', String(total), '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-r', '30', '-c:a', 'aac', '-b:a', '160k', '-shortest', '-movflags', '+faststart', out]);
