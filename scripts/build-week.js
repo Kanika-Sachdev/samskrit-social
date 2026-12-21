@@ -13,7 +13,7 @@ const args = Object.fromEntries(process.argv.slice(2).map((a, i, arr) => a.start
 const monday = args.monday;
 if (!monday) { console.error('need --monday YYYY-MM-DD'); process.exit(2); }
 const outDir = path.join(args.out || 'out', monday); // --out is the base folder; the week goes in <out>/<monday>/
-const history = args.history ? JSON.parse(fs.readFileSync(args.history, 'utf8')) : {};
+const history = args.history && fs.existsSync(args.history) ? JSON.parse(fs.readFileSync(args.history, 'utf8')) : {};
 const doUpload = !args['no-upload'];
 const log = (m) => console.error('[build] ' + m);
 

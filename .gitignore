@@ -3,4 +3,3 @@ out/
 *.log
 .env
 config/postiz.json
-config/people.json
