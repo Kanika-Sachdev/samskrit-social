@@ -1,5 +1,7 @@
 # Scheduled tasks
 
+> **21 Dec 2026, evening:** the live tasks are trig_01XX9He7Z6Skfa3o8H2RFW4f (Friday build) and trig_01Kb9dFofu8YEnK6hfbE2Gzj (Monday schedule), created from the Project chat in the Default environment. Their prompts now clone the repo fresh, add a weekly Reel row (posted by hand, never scheduled) and read rows A2:J9. The prompts below are the first version, kept for reference.
+
 Two cloud scheduled tasks run the machine. Both must be created from a Claude Code session that uses the **Default** cloud environment with this repo attached, because that environment carries the Postiz network secret, `POSTIZ_API_URL`, and the allowlist for samskritsamhita.org and cdn.samskritsamhita.org. Tasks created from a chat inside the claude.ai Project run elsewhere and cannot reach Postiz.
 
 Approvals sheet: Google Sheet `17WuYBidBJdbdBFYfc-heqlbKGnHGpAKEPbswWdSDe8s` ("Samskrit Samhita social approvals"). Tab `Template` (sheetId 0) has the layout: `Date | Day | Format | Ref | Preview | Caption | Link | Approve | Note | Scheduled` in A:J, checkboxes in H, rows 2 to 40.
