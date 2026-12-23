@@ -68,5 +68,16 @@
     }
   ],
   "_slugCheck": "isha-upanishad and mandukya-upanishad: slugs assumed; confirm against /api/books once the Upanishads go live (Thu/Fri 24-25 Dec per coordinator). Weights only apply to books that carry the checked marker.",
-  "maxBooksPerWeek": 1
+  "maxBooksPerWeek": 1,
+  "topicTags": {
+    "vishnu-sahasranama": "#Vishnu",
+    "vivekachudamani": "#AdvaitaVedanta",
+    "arthashastra": "#Kautilya",
+    "natyashastra": "#BharataMuni",
+    "kavya-prakash": "#Mammata",
+    "dasharupaka": "#SanskritDrama",
+    "svapnavasavadattam": "#Bhasa",
+    "isha-upanishad": "#Upanishads",
+    "mandukya-upanishad": "#Upanishads"
+  }
 }
