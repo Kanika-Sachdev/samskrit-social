@@ -2,7 +2,16 @@
 
 Owner since 21 Dec 2026: the social chat (Sachin's "No coordinator. We are going to manage all social media"). The coordinator and W4 have no social jobs. Plan: https://claude.ai/artifact/WHrLnqpteh7hhL16MeiWbo. Summary: claude/social-media-plan.md. Demand research: claude/social-demand-research.md. Code: https://github.com/Kanika-Sachdev/samskrit-social (private). Review page for the samples: https://claude.ai/artifact/7zP463vb18n91WznWdZZQW.
 
-## Status, 21 Dec 2026 evening (supersedes the sections below where they differ)
+## Changes, 21 night to 24 Dec 2026 (these win over everything below)
+
+- **Captions (24 Dec, Sachin's yes, commit 9c0d741):** the first line is the verse's opening words in plain Roman spelling + "meaning" + book and reference, e.g. "Shuklambaradharam vishnum meaning | Vishnu Sahasranama, Invocation, Shloka 1". References too long for that go on a second line. Five hashtags at most, specific first: book, topic (config/demand.json `topicTags`), #SanskritShloka (verses only; prose gets #SanskritLiterature), #Sanskrit, #संस्कृत. New posts only; the first post stays as it is. Condition from Sachin: keep if reach is better, so compare at month end. There is only one post with the old captions, so it is a weak baseline.
+- **Carousel order (Kanika, 21 Dec):** verse, whole-verse meaning, word by word, end card ("Read it word by word", samskritsamhita.org).
+- **Channels (config/channels.json):** Instagram, Facebook, Threads on. Pinterest off: Trial access cannot create public Pins. Standard access was requested 21 Dec, answer pending; when approved set `pinterest: true`.
+- **Reels off** (Sachin rejected the 21 Dec reel). Waiting for two or three reference reels from him. No more Higgsfield video.
+- **Approval sheet:** restricted, Kanika is Editor (checked 22 Dec).
+- **Dates:** server move Sun 27 Dec 06:00 IST; social check the same day 17:00. Upanishads now Wed 30 Dec, so the build of Fri 1 Jan is the first that can include Isha and Mandukya; confirm their slugs and marker first.
+
+## Status, 21 Dec 2026 evening (superseded where the section above differs)
 
 **Built and proven end to end (drafts only, then deleted):** live site read (79 books; checked marker scan finds kavya-prakash, arthashastra, dasharupaka, tarkabhasha, natyashastra, nyaya-siddhanta-muktavali, vivekachudamani, vishnu-sahasranama, svapnavasavadattam, uttararamacharita), Playwright render of the daily 3-slide carousel, Pada by Pada, Pinterest card and book card, upload to Postiz, posts on Instagram, Facebook, Threads and Pinterest (both boards). Repo pushed at e71ed41.
 
