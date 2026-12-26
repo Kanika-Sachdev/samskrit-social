@@ -13,8 +13,8 @@ def put(f,l,o):
 img=cv2.imread(s['image'])
 if s.get('crop'):
     x,y,w,h=map(int,s['crop'].split(',')); img=img[y:y+h,x:x+w]
-# painting fills the width and sits at the top; night colour below it
-ih,iw=img.shape[:2]; base=max(W/iw,1560/ih); big=cv2.resize(img,None,fx=base*1.12,fy=base*1.12,interpolation=cv2.INTER_AREA if base<1 else cv2.INTER_CUBIC)
+# painting fills the whole frame; the shade darkens it behind the text
+ih,iw=img.shape[:2]; base=max(W/iw,H/ih); big=cv2.resize(img,None,fx=base*1.12,fy=base*1.12,interpolation=cv2.INTER_AREA if base<1 else cv2.INTER_CUBIC)
 bh,bw=big.shape[:2]; shade=layer('shade'); label=layer('label'); beats=[layer(f'beat{i}') for i in range(s['beats'])]; verse=layer('verse'); end=layer('end')
 B=s['beat']; t_v=.0+B*len(beats); t_e=t_v+4.2; T=t_e+2.8; n=int(T*F); night=(41,23,19)
 ff=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(F),'-i','-','-f','lavfi','-i','anullsrc=r=48000:cl=stereo','-shortest','-c:v','libx264','-preset','veryfast','-crf','18','-pix_fmt','yuv420p','-c:a','aac','-movflags','+faststart',s['out']],stdin=subprocess.PIPE)
