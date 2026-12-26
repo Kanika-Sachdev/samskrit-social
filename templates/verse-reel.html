@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="sa"><head><meta charset="utf-8"><link rel="stylesheet" href="post.css">
+<style>
+html,body{margin:0;background:transparent}
+.layer{position:relative;width:1080px;height:1920px;overflow:hidden;background:transparent}
+.abs{position:absolute;left:80px;right:80px;text-align:center}
+.shade{background:linear-gradient(180deg,rgba(19,23,41,.42) 0%,rgba(19,23,41,0) 16%,rgba(19,23,41,0) 46%,rgba(19,23,41,.78) 62%,rgba(19,23,41,.95) 74%,rgb(19,23,41) 80%,rgb(19,23,41) 100%)}
+.label{top:150px;font-family:"Inter",sans-serif;font-weight:600;font-size:25px;letter-spacing:.2em;text-transform:uppercase;color:#F5F0E8;text-shadow:0 2px 12px rgba(0,0,0,.75)}
+.bword{top:1170px;font-family:"Tiro",serif;font-size:124px;line-height:1.35;color:#F5F0E8;white-space:nowrap;text-shadow:0 3px 24px rgba(0,0,0,.6)}
+.bgloss{top:1362px;font-family:"Fraunces",serif;font-weight:300;font-size:50px;line-height:1.25;color:#EEC04B;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.verse{top:1130px;font-family:"Tiro",serif;font-size:56px;line-height:1.55;color:#F5F0E8;white-space:nowrap;text-shadow:0 2px 18px rgba(0,0,0,.6)}
+.end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#131729;text-align:center}
+.end svg{height:150px}.end path{fill:#AE1B1A}
+.t1{margin-top:56px;font-family:"Fraunces",serif;font-weight:300;font-size:58px;color:#F5F0E8}
+.t2{margin-top:22px;font-family:"Inter",sans-serif;font-weight:600;font-size:32px;letter-spacing:.12em;color:#EEC04B}
+.t3{margin-top:60px;font-family:"Inter",sans-serif;font-size:23px;line-height:1.5;color:rgba(245,240,232,.62);max-width:820px}
+</style></head><body><div id="root"></div><script>
+const MARK='<svg viewBox="0 0 62 120" xmlns="http://www.w3.org/2000/svg"><path d="M0 11.55L20 0C18.8 40 18.8 76.15 20 108.45L0 120C1.2 83.8467 1.2 47.6967 0 11.55Z"/><path d="M42 11.55L62 0C60.8 40 60.8 76.15 62 108.45L42 120C43.2 83.8467 43.2 47.6967 42 11.55Z"/></svg>';
+const esc=s=>String(s||'').normalize('NFC').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+window.__render=async d=>{
+  await document.fonts.load('124px Tiro','शान्ता');await document.fonts.load('300 50px Fraunces');await document.fonts.ready;
+  const L=[['shade','<div class="layer shade"></div>'],['label',`<div class="layer"><div class="abs label">${esc(d.label)}</div></div>`]];
+  d.beats.forEach((b,i)=>L.push(['beat'+i,`<div class="layer"><div class="abs bword">${esc(b.dev)}</div><div class="abs bgloss">${esc(b.en)}</div></div>`]));
+  L.push(['verse',`<div class="layer"><div class="abs verse">${d.dev.split(/\n+/).map(esc).join('<br>')}</div></div>`]);
+  L.push(['end',`<div class="layer"><div class="end">${MARK}<div class="t1">Read it word by word</div><div class="t2">SAMSKRITSAMHITA.ORG</div><div class="t3">${esc(d.credit)}</div></div></div>`]);
+  root.innerHTML=L.map(([id,h])=>`<section id="${id}">${h}</section>`).join('');
+  for(const e of document.querySelectorAll('.bword,.verse')){let p=parseFloat(getComputedStyle(e).fontSize);while(e.scrollWidth>920&&p>40){p-=2;e.style.fontSize=p+'px'}}
+  await document.fonts.ready;return L.map(x=>x[0]);
+};
+</script></body></html>
