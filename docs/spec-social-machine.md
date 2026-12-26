@@ -2,7 +2,14 @@
 
 Owner since 21 Dec 2026: the social chat (Sachin's "No coordinator. We are going to manage all social media"). The coordinator and W4 have no social jobs. Plan: https://claude.ai/artifact/WHrLnqpteh7hhL16MeiWbo. Summary: claude/social-media-plan.md. Demand research: claude/social-demand-research.md. Code: https://github.com/Kanika-Sachdev/samskrit-social (private). Review page for the samples: https://claude.ai/artifact/7zP463vb18n91WznWdZZQW.
 
-## Changes, 21 night to 24 Dec 2026 (these win over everything below)
+## Decided by Sachin, 26 Dec 2026 (wins over everything below)
+
+- **Four posts a week in place of seven:** two reels and two carousels, tested for four weeks. The strategy in claude/social-instagram-research-2026-12-26.md is agreed.
+- **Reels** use public-domain museum paintings and start only once one sample passes with both Sachin and Kanika. Sample: शान्ताकारं over the Met's Vishnu print (object 849523). Built in scripts/render-verse-reel.js (one word at a time with the site's checked meanings, silent, 28 s); waiting for the picture file from Sachin.
+- **Texts asked of the coordinator:** claude/request-social-texts-2026-12-26.md.
+- **Not yet done:** the Friday build still makes seven posts in the old way. Change it before Fri 1 Jan 17:49. The week of 28 Dec (tab 2026-12-28) stays unticked.
+
+## Changes, 21 night to 24 Dec 2026 (these win over everything below them)
 
 - **Captions (24 Dec, Sachin's yes, commit 9c0d741):** the first line is the verse's opening words in plain Roman spelling + "meaning" + book and reference, e.g. "Shuklambaradharam vishnum meaning | Vishnu Sahasranama, Invocation, Shloka 1". References too long for that go on a second line. Five hashtags at most, specific first: book, topic (config/demand.json `topicTags`), #SanskritShloka (verses only; prose gets #SanskritLiterature), #Sanskrit, #संस्कृत. New posts only; the first post stays as it is. Condition from Sachin: keep if reach is better, so compare at month end. There is only one post with the old captions, so it is a weak baseline.
 - **Carousel order (Kanika, 21 Dec):** verse, whole-verse meaning, word by word, end card ("Read it word by word", samskritsamhita.org).
