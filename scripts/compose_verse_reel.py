@@ -16,7 +16,9 @@ if s.get('crop'):
 # painting fills the whole frame; the shade darkens it behind the text
 ih,iw=img.shape[:2]; base=max(W/iw,H/ih); big=cv2.resize(img,None,fx=base*1.12,fy=base*1.12,interpolation=cv2.INTER_AREA if base<1 else cv2.INTER_CUBIC)
 bh,bw=big.shape[:2]; shade=layer('shade'); label=layer('label'); beats=[layer(f'beat{i}') for i in range(s['beats'])]; verse=layer('verse'); end=layer('end')
-B=s['beat']; t_v=.0+B*len(beats); t_e=t_v+4.2; T=t_e+2.8; n=int(T*F); night=(41,23,19)
+B=s['beat']; t_v=.0+B*len(beats); t_e=t_v+4.2; T=t_e+2.8; TM=s.get('times')
+if TM: assert len(TM)==len(beats),(len(TM),len(beats)); t_e=s['end']; T=s['total']
+n=int(T*F); night=(41,23,19)
 ff=subprocess.Popen(['ffmpeg','-y','-loglevel','error','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}','-r',str(F),'-i','-','-f','lavfi','-i','anullsrc=r=48000:cl=stereo','-shortest','-c:v','libx264','-preset','veryfast','-crf','18','-pix_fmt','yuv420p','-c:a','aac','-movflags','+faststart',s['out']],stdin=subprocess.PIPE)
 ramp=lambda t,a,dur: min(1,max(0,(t-a)/dur))
 for k in range(n):
@@ -25,8 +27,14 @@ for k in range(n):
         z=(1/1.12)*(1+.12*t/T); tx=(W-bw*z)/2; ty=-(z*1.12-1)*bh/1.12*.22
         f=cv2.warpAffine(big,np.float32([[z,0,tx],[0,z,ty]]),(W,H),flags=cv2.INTER_LINEAR,borderMode=cv2.BORDER_CONSTANT,borderValue=night)
         put(f,shade,1); put(f,label,1)
-        i=int(t/B)
-        if i<len(beats): put(f,beats[i],(1 if i==0 else ramp(t,i*B,.18))*(1-ramp(t,(i+1)*B-.12,.12)))
+        if TM:
+            if t<TM[0]: put(f,verse,1-ramp(t,TM[0]-.25,.2))
+            for i,b in enumerate(beats):
+                e=TM[i+1] if i+1<len(TM) else t_e+.4
+                if TM[i]-.08<=t<e: put(f,b,ramp(t,TM[i]-.08,.14)*(1-ramp(t,e-.14,.1)))
+        else: i=int(t/B)
+        if TM: pass
+        elif i<len(beats): put(f,beats[i],(1 if i==0 else ramp(t,i*B,.18))*(1-ramp(t,(i+1)*B-.12,.12)))
         else: put(f,verse,ramp(t,t_v,.4))
     else: f=np.empty((H,W,3),np.uint8)
     if t>=t_e: put(f,end,ramp(t,t_e,.5))
