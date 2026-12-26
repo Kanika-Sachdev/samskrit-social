@@ -1,11 +1,29 @@
-{"_note":"Units: the painting scaled to 900 wide. key = [seconds, centre x, top y, width]. The view is 9:16; the subject sits in its upper half, text below.",
- "unit_width":900,"inner":[42,30,862,884],"ground":[38,22,26],
- "keys":[[0,452,30,820],[2.7,452,32,800],
- [3.5,560,335,430],[4.45,562,338,415],
- [5.2,520,262,664],[5.6,520,260,660],
- [6.4,372,150,470],[7.8,372,100,440],
- [8.7,640,165,430],[9.5,640,150,430],[10.4,600,30,500],
- [11.3,520,395,430],[13.0,505,400,410],
- [13.9,222,400,350],[14.3,224,398,345],
- [15.1,586,370,262],[15.7,588,372,255],
- [21.2,452,30,820],[25.4,452,30,820]]}
+{
+ "_note": "Units: the painting scaled to 900 wide. key = [seconds, centre x, top y, width]. The view is 9:16; the subject sits in its upper half, text below. Sachin, 26 Dec: keep movement to a minimum so the words and meanings hold the attention. One slow drift only.",
+ "unit_width": 900,
+ "inner": [
+  42,
+  30,
+  862,
+  884
+ ],
+ "ground": [
+  38,
+  22,
+  26
+ ],
+ "keys": [
+  [
+   -6,
+   452,
+   30,
+   820
+  ],
+  [
+   31.4,
+   462,
+   44,
+   752
+  ]
+ ]
+}
