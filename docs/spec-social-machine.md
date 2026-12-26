@@ -6,6 +6,8 @@ Owner since 21 Dec 2026: the social chat (Sachin's "No coordinator. We are going
 
 - **Four posts a week in place of seven:** two reels and two carousels, tested for four weeks. The strategy in claude/social-instagram-research-2026-12-26.md is agreed.
 - **Reels** use public-domain museum paintings and start only once one sample passes with both Sachin and Kanika. Sample: शान्ताकारं over the Met's Vishnu print (object 849523). Built in scripts/render-verse-reel.js (one word at a time with the site's checked meanings, silent, 28 s); waiting for the picture file from Sachin.
+- **Postiz posts everything; Metricool only measures** (brand id 9274133, Instagram, Facebook and Threads linked; rivals to add: resanskrit, sanskrit.mantra, shakyamuni.art, cosmic_tattva.tv, fifth place kept free). Never schedule the same post in both.
+- **Sound on reels:** Postiz 2.26.4 can attach an Instagram sound itself (code checked at tag v2.26.4, not yet tested live): Instagram settings `audio: {id, audio_volume, video_volume}`, tool `audioSearch`; Facebook Business channel only, reels only. Set `video_volume` 0, since our reels are silent.
 - **Texts asked of the coordinator:** claude/request-social-texts-2026-12-26.md.
 - **Not yet done:** the Friday build still makes seven posts in the old way. Change it before Fri 1 Jan 17:49. The week of 28 Dec (tab 2026-12-28) stays unticked.
 
