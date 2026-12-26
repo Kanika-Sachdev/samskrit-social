@@ -14,10 +14,12 @@ html,body{margin:0;background:transparent}
 .t1{margin-top:56px;font-family:"Fraunces",serif;font-weight:300;font-size:58px;color:#F5F0E8}
 .t2{margin-top:22px;font-family:"Inter",sans-serif;font-weight:600;font-size:32px;letter-spacing:.12em;color:#EEC04B}
 .t3{margin-top:60px;font-family:"Inter",sans-serif;font-size:23px;line-height:1.5;color:rgba(245,240,232,.62);max-width:820px}
+.mini .shade{background:linear-gradient(180deg,rgba(38,22,26,0) 0%,rgba(38,22,26,0) 50%,rgba(38,22,26,.60) 57%,rgba(38,22,26,.93) 64%,rgb(38,22,26) 72%,rgb(38,22,26) 100%)}
+.mini .label{top:1140px}.mini .bword{top:1186px}.mini .bgloss{top:1402px}.mini .verse{top:1196px}
 </style></head><body><div id="root"></div><script>
 const MARK='<svg viewBox="0 0 62 120" xmlns="http://www.w3.org/2000/svg"><path d="M0 11.55L20 0C18.8 40 18.8 76.15 20 108.45L0 120C1.2 83.8467 1.2 47.6967 0 11.55Z"/><path d="M42 11.55L62 0C60.8 40 60.8 76.15 62 108.45L42 120C43.2 83.8467 43.2 47.6967 42 11.55Z"/></svg>';
 const esc=s=>String(s||'').normalize('NFC').replace(/&/g,'&amp;').replace(/</g,'&lt;');
-window.__render=async d=>{
+window.__render=async d=>{ if(d.look)document.body.className=d.look;
   await document.fonts.load('124px Tiro','शान्ता');await document.fonts.load('300 50px Fraunces');await document.fonts.ready;
   const L=[['shade','<div class="layer shade"></div>'],['label',`<div class="layer"><div class="abs label">${esc(d.label)}</div></div>`]];
   d.beats.forEach((b,i)=>L.push(['beat'+i,`<div class="layer"><div class="abs bword">${esc(b.dev)}</div><div class="abs bgloss">${esc(b.en)}</div></div>`]));

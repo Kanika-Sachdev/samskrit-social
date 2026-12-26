@@ -17,8 +17,8 @@ const EXEC=['/opt/pw-browsers/chromium-1243/chrome-linux64/chrome'].find(p=>fs.e
   const b=await chromium.launch({executablePath:EXEC});const p=await b.newPage({viewport:{width:1080,height:1920}});
   await p.goto('file://'+path.resolve(__dirname,'..','templates','verse-reel.html'));
   const book=(await site.books()).find(x=>x.slug===slug);
-  const ids=await p.evaluate(d=>window.__render(d),{label:`${displayName(slug,book)} · ${refOf(v)}`,beats,dev:v.dev,credit:a.credit||''});
+  const ids=await p.evaluate(d=>window.__render(d),{label:`${displayName(slug,book)} · ${refOf(v)}`,beats,dev:v.dev,credit:a.credit||'',look:a.look||''});
   for(const id of ids)await p.locator(`#${id} .layer`).screenshot({path:path.join(work,id+'.png'),omitBackground:true});await b.close();
-  fs.writeFileSync(path.join(work,'spec.json'),JSON.stringify({beats:beats.length,beat:+(a.beat||1.5),image:path.resolve(a.image),out:path.resolve(out),crop:a.crop||null,times:a.times?String(a.times).split(',').map(Number):null,end:a.end?+a.end:null,total:a.total?+a.total:null}));
-  execFileSync('python3',[path.join(__dirname,'compose_verse_reel.py'),path.join(work,'spec.json')],{stdio:'inherit'});
+  fs.writeFileSync(path.join(work,'spec.json'),JSON.stringify({beats:beats.length,beat:+(a.beat||1.5),image:path.resolve(a.image),out:path.resolve(out),crop:a.crop||null,camera:a.camera?JSON.parse(fs.readFileSync(a.camera,'utf8')):null,times:a.times?String(a.times).split(',').map(Number):null,end:a.end?+a.end:null,total:a.total?+a.total:null}));
+  execFileSync('python3',[path.join(__dirname,a.camera?'compose_camera_reel.py':'compose_verse_reel.py'),path.join(work,'spec.json')],{stdio:'inherit'});
 })().catch(e=>{console.error(e);process.exit(1)});
