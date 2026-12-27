@@ -23,7 +23,7 @@ function devHtml(text) {
   const last = lines.length - 1;
   return lines.map((l, i) => {
     let h = esc(l).replace(/\s*।/g, '\u00a0<span class="danda">।</span>').replace(/\s*॥/g, '\u00a0॥');
-    if (i === last) h = h.replace(/\s*(<span class="danda">)?॥(<\/span>)?\s*$/, '') + END;
+    if (i === last) h = h.replace(/[\s\u00a0]*(<span class="danda">)?[॥।](<\/span>)?\s*$/, '') + END;
     return `<span class="line">${h}</span>`;
   }).join('');
 }

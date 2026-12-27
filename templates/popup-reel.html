@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="sa"><head><meta charset="utf-8"><link rel="stylesheet" href="post.css">
+<style>
+html,body{margin:0;background:transparent}
+.layer{position:relative;width:1080px;height:1920px;overflow:hidden;background:transparent}
+.label{position:absolute;left:0;right:0;top:852px;text-align:center;font-family:"Inter",sans-serif;font-weight:600;font-size:25px;letter-spacing:.2em;text-transform:uppercase;color:rgba(245,240,232,.72)}
+.verse{position:absolute;left:0;right:0;top:916px;text-align:center;font-family:"Tiro",serif;font-size:86px;line-height:1.52;color:#F5F0E8;white-space:nowrap}
+.verse .on{color:#EEC04B}
+.pop{position:absolute;box-sizing:border-box;padding:20px 42px 24px;background:#fff;border-radius:26px;box-shadow:0 18px 50px rgba(0,0,0,.45);text-align:center;white-space:nowrap}
+.pop:before{content:"";position:absolute;left:var(--ax);width:26px;height:26px;margin-left:-13px;background:#fff;transform:rotate(45deg);border-radius:5px}
+.pop.up:before{top:-14px}.pop.down:before{bottom:-10px}
+.pr{font-family:"Fraunces",serif;font-weight:400;font-size:40px;line-height:1.25;color:#AE1B1A}
+.pe{margin-top:4px;font-family:"Fraunces",serif;font-weight:400;font-size:62px;line-height:1.2;color:#1B2036}
+.end{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#131729;text-align:center}
+.end svg{height:150px}.end path{fill:#AE1B1A}
+.t1{margin-top:56px;font-family:"Fraunces",serif;font-weight:300;font-size:58px;color:#F5F0E8}
+.t2{margin-top:22px;font-family:"Inter",sans-serif;font-weight:600;font-size:32px;letter-spacing:.12em;color:#EEC04B}
+</style></head><body><div id="root"></div><script>
+const MARK='<svg viewBox="0 0 62 120" xmlns="http://www.w3.org/2000/svg"><path d="M0 11.55L20 0C18.8 40 18.8 76.15 20 108.45L0 120C1.2 83.8467 1.2 47.6967 0 11.55Z"/><path d="M42 11.55L62 0C60.8 40 60.8 76.15 62 108.45L42 120C43.2 83.8467 43.2 47.6967 42 11.55Z"/></svg>';
+const esc=s=>String(s||'').normalize('NFC').replace(/&/g,'&amp;').replace(/</g,'&lt;');
+window.__render=async d=>{
+  await document.fonts.load('86px Tiro','पूर्ण');await document.fonts.load('400 50px Fraunces','ūā');await document.fonts.load('600 25px Inter');await document.fonts.ready;
+  const verse=on=>`<div class="verse">${d.lines.map(l=>l.map(t=>`<span class="${on.includes(t.i)?'on':''}" data-i="${t.i}">${esc(t.s)}</span>${t.p?' '+esc(t.p):''}`).join(' ')).join('<br>')}</div>`;
+  const L=[['label',`<div class="layer"><div class="label">${esc(d.label)}</div></div>`],['verse',`<div class="layer">${verse([])}</div>`]];
+  d.beats.forEach((b,i)=>{L.push(['v'+i,`<div class="layer">${verse(b.w)}</div>`]);if(b.en)L.push(['p'+i,`<div class="layer"><div class="pop"><div class="pr">${esc(b.roman)}</div><div class="pe">${esc(b.en)}</div></div></div>`])});
+  L.push(['end',`<div class="layer"><div class="end">${MARK}<div class="t1">Read it word by word</div><div class="t2">SAMSKRITSAMHITA.ORG</div></div></div>`]);
+  root.innerHTML=L.map(([id,h])=>`<section id="${id}">${h}</section>`).join('');
+  const lay=document.querySelector('#verse .layer').getBoundingClientRect();
+  d.beats.forEach((b,i)=>{ if(!b.en)return; const s=document.querySelector('#v'+i+' .layer').getBoundingClientRect();
+    const rs=b.w.map(k=>document.querySelector(`#v${i} [data-i="${k}"]`).getBoundingClientRect()); const x0=Math.min(...rs.map(r=>r.left)),x1=Math.max(...rs.map(r=>r.right)),y0=rs[0].top-s.top,y1=rs[0].bottom-s.top,cx=(x0+x1)/2;
+    const p=document.querySelector('#p'+i+' .pop'); const w=p.offsetWidth,h=p.offsetHeight; const x=Math.max(70,Math.min(1010-w,cx-w/2));
+    p.style.left=x+'px'; const up=d.side==='below'; p.classList.add(up?'up':'down'); p.style.top=(up?y1+4:y0-h-20)+'px'; p.style.setProperty('--ax',(cx-x)+'px') });
+  await document.fonts.ready;return L.map(x=>x[0]);
+};
+</script></body></html>

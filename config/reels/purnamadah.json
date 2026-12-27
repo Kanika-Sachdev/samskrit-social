@@ -1,0 +1,19 @@
+{
+ "slug": "isha-upanishad", "nodeId": "cmr59439e01mdwp9ct3r1o6mx",
+ "label": "Isha Upanishad · Peace chant",
+ "_glosses": "Taken from the site's own checked English translation of this verse, cut word by word: That is full; this is full. From the full, the full comes forth. When the full is taken from the full, the full alone remains. Om, peace, peace, peace.",
+ "lines": [[0,1,2],[3,4],[5,6],[7],[8,9,10,11]],
+ "beats": [
+  {"w":[0], "t":1.0},
+  {"w":[1], "t":2.4, "roman":"pūrṇam adaḥ", "en":"That is full"},
+  {"w":[2], "t":5.0, "roman":"pūrṇam idam", "en":"this is full"},
+  {"w":[3], "t":7.6, "roman":"pūrṇāt", "en":"from the full"},
+  {"w":[4], "t":9.6, "roman":"pūrṇam udacyate", "en":"the full comes forth"},
+  {"w":[5], "t":12.4, "roman":"pūrṇasya", "en":"from the full"},
+  {"w":[6], "t":14.4, "roman":"pūrṇam ādāya", "en":"when the full is taken"},
+  {"w":[7], "t":17.0, "roman":"pūrṇam eva avaśiṣyate", "en":"the full alone remains"},
+  {"w":[8,9,10,11], "t":20.4, "roman":"oṃ śāntiḥ śāntiḥ śāntiḥ", "en":"Om, peace, peace, peace"}
+ ],
+ "disc": {"out":[9.8,12.2], "away":[14.6,17.0]},
+ "end": 24.0, "total": 26.4
+}

@@ -1,0 +1,42 @@
+{
+ "slug": "taittiriya-upanishad",
+ "nodeId": "cmrby0lt000m3tgbvi9neia98",
+ "book": "Taittiriya Upanishad",
+ "ref": "Shiksha Valli · Anuvaka 11",
+ "dev": "मातृदेवो भव।\nपितृदेवो भव।\nआचार्यदेवो भव।\nअतिथिदेवो भव।",
+ "iast": "mātṛdevo bhava|\npitṛdevo bhava|\nācāryadevo bhava|\natithidevo bhava|",
+ "en": "Be one for whom the mother is a god. Be one for whom the father is a god. Be one for whom the teacher is a god. Be one for whom the guest is a god.",
+ "hi": "माता को देवता मानने वाले बनो। पिता को देवता मानने वाले बनो। आचार्य को देवता मानने वाले बनो। अतिथि को देवता मानने वाले बनो।",
+ "words": [
+  {
+   "dev": "मातृदेवो",
+   "roman": "mātṛdevo",
+   "en": "one for whom the mother is a god",
+   "hi": "माता को देवता मानने वाला"
+  },
+  {
+   "dev": "भव",
+   "roman": "bhava",
+   "en": "be",
+   "hi": "बनो"
+  },
+  {
+   "dev": "पितृदेवो",
+   "roman": "pitṛdevo",
+   "en": "one for whom the father is a god",
+   "hi": "पिता को देवता मानने वाला"
+  },
+  {
+   "dev": "आचार्यदेवो",
+   "roman": "ācāryadevo",
+   "en": "one for whom the teacher is a god",
+   "hi": "आचार्य को देवता मानने वाला"
+  },
+  {
+   "dev": "अतिथिदेवो",
+   "roman": "atithidevo",
+   "en": "one for whom the guest is a god",
+   "hi": "अतिथि को देवता मानने वाला"
+  }
+ ]
+}

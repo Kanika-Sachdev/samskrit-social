@@ -1,0 +1,96 @@
+{
+ "slug": "mundaka-upanishad",
+ "nodeId": "cmsa4pb760g7a64uy4j4bkjn1",
+ "book": "Mundaka Upanishad",
+ "ref": "Mundaka 3 · Khanda 1 · Verse 6",
+ "dev": "सत्यमेव जयते नानृतं\nसत्येन पन्था विततो देवयानः ।\nयेनाऽऽक्रमन्त्यृषयो ह्याप्तकामा\nयत्र तत् सत्यस्य परमं निधानम् ॥६॥",
+ "iast": "satyameva jayate nānṛtaṃ\nsatyena panthā vitato devayānaḥ |\nyenā''kramantyṛṣayo hyāptakāmā\nyatra tat satyasya paramaṃ nidhānam ||6||",
+ "en": "Truth alone triumphs, not untruth. By truth is extended the divine path, the path of the gods. By which path the sages, whose desires are fulfilled, proceed to where that supreme treasure of truth is.",
+ "hi": "सत्य की ही विजय होती है, असत्य की नहीं। सत्य के द्वारा ही देवयान मार्ग विस्तृत होता है। जिस मार्ग से आप्तकाम ऋषिगण आगे बढ़ते हैं, जहाँ सत्य का वह परम निधान स्थित है।",
+ "words": [
+  {
+   "dev": "सत्यमेव",
+   "roman": "satyameva",
+   "en": "truth alone",
+   "hi": "सत्य ही"
+  },
+  {
+   "dev": "जयते",
+   "roman": "jayate",
+   "en": "it conquers",
+   "hi": "वह विजयी होता है"
+  },
+  {
+   "dev": "नानृतं",
+   "roman": "nānṛtaṃ",
+   "en": "not untruth",
+   "hi": "असत्य नहीं"
+  },
+  {
+   "dev": "सत्येन",
+   "roman": "satyena",
+   "en": "by truth",
+   "hi": "सत्य से"
+  },
+  {
+   "dev": "पन्था",
+   "roman": "panthā",
+   "en": "the path",
+   "hi": "मार्ग"
+  },
+  {
+   "dev": "विततो",
+   "roman": "vitato",
+   "en": "laid out",
+   "hi": "बिछा हुआ"
+  },
+  {
+   "dev": "देवयानः",
+   "roman": "devayānaḥ",
+   "en": "the path of the gods, Devayāna",
+   "hi": "देवयान"
+  },
+  {
+   "dev": "येनाऽऽक्रमन्त्यृषयो",
+   "roman": "yenā''kramantyṛṣayo",
+   "en": "by which the sages ascend",
+   "hi": "जिससे ऋषि पहुँचते हैं"
+  },
+  {
+   "dev": "ह्याप्तकामा",
+   "roman": "hyāptakāmā",
+   "en": "indeed, whose desires are fulfilled",
+   "hi": "निश्चय ही आप्तकाम"
+  },
+  {
+   "dev": "यत्र",
+   "roman": "yatra",
+   "en": "where",
+   "hi": "जहाँ"
+  },
+  {
+   "dev": "तत्",
+   "roman": "tat",
+   "en": "that",
+   "hi": "वह"
+  },
+  {
+   "dev": "सत्यस्य",
+   "roman": "satyasya",
+   "en": "of truth",
+   "hi": "सत्य का"
+  },
+  {
+   "dev": "परमं",
+   "roman": "paramaṃ",
+   "en": "supreme",
+   "hi": "परम"
+  },
+  {
+   "dev": "निधानम्",
+   "roman": "nidhānam",
+   "en": "treasure-house",
+   "hi": "निधान"
+  }
+ ]
+}
