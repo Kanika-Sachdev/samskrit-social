@@ -1,0 +1,33 @@
+{
+  "date": "2026-12-29T14:00:00.000Z",
+  "media": [
+    "https://postiz.samskritsamhita.org/uploads/2026/12/27/d81084a5d665d25b610894a895fe93f387.png",
+    "https://postiz.samskritsamhita.org/uploads/2026/12/27/1b3eef25528faabdd7308dc97c10c48b10.png",
+    "https://postiz.samskritsamhita.org/uploads/2026/12/27/3d378a1010a06307183be395daf07f80ed.png",
+    "https://postiz.samskritsamhita.org/uploads/2026/12/27/9710c6e3388749e4a01af802e1010263f6.png",
+    "https://postiz.samskritsamhita.org/uploads/2026/12/27/73417aacfb175af133297127959f25c8.png",
+    "https://postiz.samskritsamhita.org/uploads/2026/12/27/26e62af121a7f37cb2e895a60cee67ef.png"
+  ],
+  "card": "https://postiz.samskritsamhita.org/uploads/2026/12/27/294a8b285101def9bf37dda53c106618e.png",
+  "posts": {
+    "instagram": [
+      {
+        "postId": "cmy60qkyi000rqz7czjjzmecb",
+        "integration": "cmxwz3msw0003mq90aq5l33ms"
+      }
+    ],
+    "facebook": [
+      {
+        "postId": "cmy60qlft000sqz7c130kzka8",
+        "integration": "cmxwz29k10001mq9067pu01gv"
+      }
+    ],
+    "threads": [
+      {
+        "postId": "cmy60qlu3000tqz7c2cgij00m",
+        "integration": "cmxwzgpp60001qz7ci6wi5oot"
+      }
+    ]
+  },
+  "errors": {}
+}

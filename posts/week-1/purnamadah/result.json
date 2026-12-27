@@ -1,0 +1,15 @@
+{
+  "date": "2026-12-31T14:00:00.000Z",
+  "audio": {
+    "id": "1803923983802801",
+    "title": "Om",
+    "artist": "stereogully"
+  },
+  "media": "https://postiz.samskritsamhita.org/uploads/2026/12/27/79b4d6a8974e5b102103849e7d5ee1f15d.mp4",
+  "postiz": [
+    {
+      "postId": "cmy60qpl4000uqz7ctkxlbfed",
+      "integration": "cmxwz3msw0003mq90aq5l33ms"
+    }
+  ]
+}

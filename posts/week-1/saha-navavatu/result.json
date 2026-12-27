@@ -1,0 +1,15 @@
+{
+  "date": "2027-01-03T14:00:00.000Z",
+  "audio": {
+    "id": "409195359965000",
+    "title": "Bhakthinamam",
+    "artist": "Vijay Karthigeyan"
+  },
+  "media": "https://postiz.samskritsamhita.org/uploads/2026/12/27/747b9e364ea3ab64352bc106101c4f180a.mp4",
+  "postiz": [
+    {
+      "postId": "cmy60qxtc000yqz7c3b8ja66g",
+      "integration": "cmxwz3msw0003mq90aq5l33ms"
+    }
+  ]
+}

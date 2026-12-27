@@ -1,0 +1,31 @@
+{
+  "date": "2027-01-02T14:00:00.000Z",
+  "media": [
+    "https://postiz.samskritsamhita.org/uploads/2026/12/27/c1046c1ee247b1ecd42e60105ac528d1b.png",
+    "https://postiz.samskritsamhita.org/uploads/2026/12/27/1001045a310abe4ee31881cc5a8f107d528e.png",
+    "https://postiz.samskritsamhita.org/uploads/2026/12/27/f282771f10e23b933b07e364276c828ea.png",
+    "https://postiz.samskritsamhita.org/uploads/2026/12/27/fed99b1cbf13c1028fda1fd9103f53d55.png"
+  ],
+  "card": "https://postiz.samskritsamhita.org/uploads/2026/12/27/8c47f4de2911321010eace1055f931010b41d.png",
+  "posts": {
+    "instagram": [
+      {
+        "postId": "cmy60qtmt000vqz7c7lrh21aw",
+        "integration": "cmxwz3msw0003mq90aq5l33ms"
+      }
+    ],
+    "facebook": [
+      {
+        "postId": "cmy60qu1i000wqz7ceo9wmhwl",
+        "integration": "cmxwz29k10001mq9067pu01gv"
+      }
+    ],
+    "threads": [
+      {
+        "postId": "cmy60qugp000xqz7cqir4ft65",
+        "integration": "cmxwzgpp60001qz7ci6wi5oot"
+      }
+    ]
+  },
+  "errors": {}
+}
