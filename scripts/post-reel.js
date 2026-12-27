@@ -9,7 +9,7 @@ const a=Object.fromEntries(process.argv.slice(2).map((x,i,r)=>x.startsWith('--')
   const ig=pz.mapChannels(await pz.integrations()).instagram;if(!ig||(ig.identifier||ig.providerIdentifier)!=='instagram')throw new Error('Instagram (Facebook Business) channel not found');
   const day=a.date.slice(0,10);const has=JSON.stringify(await pz.listPosts(day+'T00:00:00Z',day+'T23:59:59Z'));
   const caption=fs.readFileSync(path.join(a.dir,'caption.txt'),'utf8').trim();if(has.includes(caption.split('\n')[0]))throw new Error('a post with this caption already exists that day');
-  const r=await pz.trigger(ig.id,'audioSearch',{q:a.q,type:a.type||'original_sound'});const list=Array.isArray(r)?r:(r.output||[]);const s=list.find(x=>String(x.id)===a.audio);if(!s)throw new Error('sound not found: '+JSON.stringify(list).slice(0,300));
+  let s=null;const seen=[];for(const q of a.q.split('|')){const r=await pz.trigger(ig.id,'audioSearch',{q,type:a.type||'original_sound'});const list=Array.isArray(r)?r:(r.output||[]);seen.push(q+': '+list.map(x=>x.id+' '+x.title).join(', '));s=(Array.isArray(list)?list:[]).find(x=>String(x.id)===a.audio);if(s)break}if(!s)throw new Error('sound not found: '+seen.join(' ; ').slice(0,900));
   const url=await pz.upload(path.join(a.dir,'reel.mp4'));if(!/\.mp4$/.test(url))throw new Error('unexpected upload path '+url);
   const res=await pz.createPost({content:caption,mediaUrls:[url],integrationId:ig.id,date:a.date,settings:{post_type:'post',audio:{id:s.id,title:s.title,artist:s.artist,audio_volume:+(a.volume||100),video_volume:0}}});
   const out={date:a.date,audio:{id:s.id,title:s.title,artist:s.artist},media:url,postiz:res};fs.writeFileSync(done,JSON.stringify(out,null,2));console.log(JSON.stringify(out,null,2));

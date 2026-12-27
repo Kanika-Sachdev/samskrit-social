@@ -11,7 +11,13 @@ const part=(t,n,re,sep)=>n?t.split(re).slice(0,+n).map(x=>x.trim()).join(sep):t;
   words=words.filter((w,i)=>words.findIndex(x=>x.dev===w.dev&&x.en===w.en)===i); // a repeated word is explained once
   const it={slug,nodeId,book:pick.displayName(slug,book),ref:pick.refOf(v),dev:part(v.dev,a['dev-parts'],/(?<=[।॥])\s*/,'\n'),iast:part(v.iast,a['dev-parts'],/(?<=\|)\s*/,'\n'),en:part(v.en,a['en-parts'],/(?<=\.)\s+/,' '),hi:part(v.hi,a['hi-parts'],/(?<=।)\s+/,' '),words};
   const out=path.join(__dirname,'..','out',a.name);fs.rmSync(out,{recursive:true,force:true});
-  const files=await renderSlides({size:'feed',slides:c.dailyCarousel(it)},out,a.name);await close();
-  let caption=cap.feed(it,site.verseUrl(slug,nodeId,'instagram'));if(a.opening)caption=caption.replace(cap.opening(it.iast),a.opening);fs.writeFileSync(path.join(out,'caption.txt'),caption);fs.writeFileSync(path.join(out,'item.json'),JSON.stringify(it,null,1));
+  const files=await renderSlides({size:'feed',slides:c.dailyCarousel(it)},out,a.name);
+  await renderSlides({size:'feed',slides:c.card(a['card-hindi']==='no'?{...it,hi:null}:it)},out,'card');await close();
+  const spell=t=>a.opening?t.replace(cap.opening(it.iast),a.opening):t; // --opening: the spelling people really type
+  const url=ch=>site.verseUrl(slug,nodeId,ch);const caption=spell(cap.feed(it,url('instagram')));
+  fs.writeFileSync(path.join(out,'caption.txt'),caption);
+  fs.writeFileSync(path.join(out,'caption-facebook.txt'),spell(cap.feed(it,url('facebook'))));
+  fs.writeFileSync(path.join(out,'caption-threads.txt'),spell(cap.threads(it,url('threads'))));
+  fs.writeFileSync(path.join(out,'item.json'),JSON.stringify(it,null,1));
   console.log(files.length,'slides\n'+caption+'\n');
 })().catch(e=>{console.error(e);process.exit(1)});
