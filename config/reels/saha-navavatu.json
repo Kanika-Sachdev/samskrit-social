@@ -1,0 +1,109 @@
+{
+ "slug": "taittiriya-upanishad",
+ "nodeId": "cmrq91aj305q8qg6j8mx7p82a",
+ "label": "Taittiriya Upanishad · Peace chant",
+ "size": 74,
+ "_glosses": "The site's own checked English translation of this verse, one sentence per phrase.",
+ "lines": [
+  [
+   0,
+   1,
+   2
+  ],
+  [
+   3,
+   4,
+   5
+  ],
+  [
+   6,
+   7,
+   8
+  ],
+  [
+   9,
+   10
+  ],
+  [
+   11,
+   12
+  ],
+  [
+   13,
+   14,
+   15,
+   16
+  ]
+ ],
+ "beats": [
+  {
+   "w": [
+    0
+   ],
+   "t": 1.0
+  },
+  {
+   "w": [
+    1,
+    2
+   ],
+   "t": 2.4,
+   "roman": "saha nāvavatu",
+   "en": "May he protect us both together"
+  },
+  {
+   "w": [
+    3,
+    4,
+    5
+   ],
+   "t": 6.0,
+   "roman": "saha nau bhunaktu",
+   "en": "May he nourish us both together"
+  },
+  {
+   "w": [
+    6,
+    7,
+    8
+   ],
+   "t": 9.6,
+   "roman": "saha vīryaṃ karavāvahai",
+   "en": "May we two bring about strength together"
+  },
+  {
+   "w": [
+    9,
+    10
+   ],
+   "t": 13.4,
+   "roman": "tejasvi nāvadhītam astu",
+   "en": "May what we two have studied be brilliant"
+  },
+  {
+   "w": [
+    11,
+    12
+   ],
+   "t": 17.4,
+   "roman": "mā vidviṣāvahai",
+   "en": "May we two not hate each other"
+  },
+  {
+   "w": [
+    13,
+    14,
+    15,
+    16
+   ],
+   "t": 21.0,
+   "roman": "oṃ śāntiḥ śāntiḥ śāntiḥ",
+   "en": "Om, peace, peace, peace"
+  }
+ ],
+ "lamps": {
+  "light": 13.4
+ },
+ "end": 24.6,
+ "total": 27.0
+}

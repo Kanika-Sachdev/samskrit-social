@@ -30,4 +30,4 @@ wear=(fbm(S,S,22,4)>.80).astype(np.float32); wear=cv2.GaussianBlur(wear,(0,0),.9
 P=np.array([[0,70,40,18],[.35,150,96,34],[.60,200,146,54],[.80,232,186,82],[1,252,228,150]],np.float32)
 L=np.clip(light,0,1); c=np.dstack([np.interp(L,P[:,0],P[:,i]) for i in (1,2,3)]); c=c*(1-.12*wear[...,None])+np.array([120,44,26])*.12*wear[...,None]
 cv2.imwrite(f'{out}/disc.png',np.dstack([c[:,:,2],c[:,:,1],c[:,:,0],al*255]).clip(0,255).astype(np.uint8))
-g=np.exp(-(np.mgrid[0:1000,0:1000][0].astype(np.float32)-499.5)**2/(2*205**2)); g=g*g.T; cv2.imwrite(f'{out}/halo.png',np.dstack([g*x for x in (26,66,104)]).astype(np.uint8))
+g=np.exp(-(np.mgrid[0:1000,0:1000][0].astype(np.float32)-499.5)**2/(2*205**2)); g=g*g.T; yy2,xx2=np.mgrid[0:1000,0:1000]; e=float(np.exp(-499.5**2/(2*205**2))); g=np.where(np.hypot(yy2-499.5,xx2-499.5)<499.5,np.clip((g-e)/(1-e),0,1),0); cv2.imwrite(f'{out}/halo.png',np.dstack([g*x for x in (26,66,104)]).astype(np.uint8))
