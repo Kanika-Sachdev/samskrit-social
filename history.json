@@ -4,7 +4,14 @@
     "cmx2yl070003ru9x3lefkiexj"
   ],
   "announced": [],
-  "skipped": {},
+  "skipped": {
+    "cmx03rbs40001u9p9ydd1adhw": 1,
+    "cmx2ykzni000nu9x3slqwb3ur": 1,
+    "cmx03rbuk0005u9p9ucpt2rcp": 1,
+    "cmx2ykzoi000ru9x3mh0yfw7v": 1,
+    "cmxwcxt7g0017u99td5aacv68": 1,
+    "cmx03rbvi0009u9p9eco4az7p": 1
+  },
   "excluded": [
     "cmx2ykzio000fu9x3qbljj1pj",
     "cmx2ykzs60017u9x3knbf51gb"
@@ -16,6 +23,11 @@
         "2026-12-21"
       ],
       "updated": "2026-12-21T12:02:33.018Z"
+    },
+    {
+      "monday": "2026-12-28",
+      "approved": [],
+      "updated": "2026-12-28T04:12:11.748Z"
     }
   ],
   "_excludedNotes": {
