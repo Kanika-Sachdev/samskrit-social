@@ -1,0 +1,134 @@
+{
+ "slug": "natyashastra",
+ "nodeId": "cmxvtcbso00ivu962f8hefjmq",
+ "word": "अद्भुत",
+ "roman": "adbhuta",
+ "en": "the marvellous",
+ "credit": "Kaliya Mardan · Dadasaheb Phalke · 1919",
+ "hook": [
+  {
+   "t": 0.25,
+   "to": 5.7,
+   "s": "There is a Sanskrit word"
+  },
+  {
+   "t": 5.95,
+   "to": 8.4,
+   "s": "for this feeling."
+  }
+ ],
+ "lines": [
+  [
+   0,
+   1
+  ],
+  [
+   2
+  ]
+ ],
+ "cards": [
+  {
+   "w": [
+    0,
+    1
+   ],
+   "t": 12.0,
+   "to": 14.2,
+   "roman": "atha adbhutaḥ nāma",
+   "en": "Now, the one named the marvellous"
+  },
+  {
+   "w": [
+    2
+   ],
+   "t": 14.3,
+   "to": 18.6,
+   "roman": "vismaya-sthāyibhāva-ātmakaḥ",
+   "en": "has as its nature the stable state of astonishment"
+  }
+ ],
+ "wordAt": [
+  9.2,
+  11.7
+ ],
+ "fact": {
+  "t": 18.9,
+  "to": 21.7,
+  "s": "In the Natyashastra, its colour is yellow.",
+  "from": "chapter 6, verse 43: पीतश्चैवाद्भुतः"
+ },
+ "tintAt": [
+  8.5,
+  9.9
+ ],
+ "tint": [
+  [
+   0,
+   [
+    20,
+    12,
+    4
+   ]
+  ],
+  [
+   0.45,
+   [
+    140,
+    92,
+    18
+   ]
+  ],
+  [
+   0.78,
+   [
+    226,
+    172,
+    46
+   ]
+  ],
+  [
+   1,
+   [
+    255,
+    238,
+    176
+   ]
+  ]
+ ],
+ "shots": [
+  {
+   "f": "a.mp4",
+   "ss": 18.75,
+   "d": 2.65,
+   "cx": 0.52
+  },
+  {
+   "f": "a.mp4",
+   "ss": 33.05,
+   "d": 3.2,
+   "cx": 0.62
+  },
+  {
+   "f": "b.mp4",
+   "ss": 41.1,
+   "d": 2.65,
+   "cx": 0.5,
+   "y": 20
+  },
+  {
+   "f": "b.mp4",
+   "ss": 24.2,
+   "d": 14.6,
+   "cx": 0.53,
+   "y": 16
+  }
+ ],
+ "end": 21.9,
+ "total": 24.2,
+ "source": "Natyashastra, Chapter 6",
+ "film": {
+  "url": "https://commons.wikimedia.org/wiki/File:Kaliya_Mardan,_The_Childhood_of_Krishna,_1919.webm",
+  "a.mp4": "cut from 2430 s, 50 s",
+  "b.mp4": "cut from 2635 s, 62 s"
+ }
+}
