@@ -26,7 +26,7 @@ for sh in s['shots']:
 n=len(frames); R=np.random.default_rng(6); grain=[cv2.resize(R.normal(128,15,(FH//2,W//2)).clip(0,255).astype(np.uint8),(W,FH),interpolation=cv2.INTER_LINEAR) for _ in range(8)]
 P=s['tint']; xs=[p[0]*255 for p in P]; T1=np.dstack([np.interp(np.arange(256),xs,[p[1][k] for p in P]) for k in (2,1,0)])[0]; T0=np.dstack([np.interp(np.arange(256),[0,255],[v0,v1]) for v0,v1 in ((14,222),(11,234),(11,240))])[0]
 fade=np.ones(FH,np.float32); fade[-230:]=np.cos(np.linspace(0,np.pi/2,230))**1.3; fade[:150]*=np.linspace(.62,1,150); fm=cv2.merge([np.repeat((fade*255).astype(np.uint8)[:,None],W,1)]*3); base=np.full((H,W,3),NIGHT,np.uint8); under=cv2.multiply(base[:FH],cv2.bitwise_not(fm),scale=1/255)
-L={k:layer(k) for k in ['credit','src','word','fact','end']}; HK=[layer(f'h{i}') for i in range(len(s['hook']))]; V=[layer(f'v{i}') for i in range(len(s['cards']))]; PP=[layer(f'p{i}') for i in range(len(s['cards']))]
+L={k:layer(k) for k in ['credit','src','word','end']}; HK=[layer(f'h{i}') for i in range(len(s['hook']))]; FC=[layer(f'f{i}') for i in range(len(s['facts']))]; V=[layer(f'v{i}') for i in range(len(s['cards']))]; PP=[layer(f'p{i}') for i in range(len(s['cards']))]
 io=lambda t,a,b,w=.3: ramp(t,a,w)*(1-ramp(t,b-w,w)); te=s['end']; A,B=s['tintAt']
 def frame(t):
     k=int(t*F)
@@ -43,7 +43,7 @@ def frame(t):
             if a<=t<b: put(f,V[i],(ramp(t,a,.3) if i==0 else 1)*(1 if i+1<len(cs) else 1-ramp(t,b-.3,.3)))
             put(f,PP[i],io(t,c0['t'],c0['to'],.16))
         put(f,L['src'],io(t,cs[0]['t']-.3,cs[-1]['to']))
-        put(f,L['fact'],io(t,s['fact']['t'],s['fact']['to']))
+        for h,l in zip(s['facts'],FC): put(f,l,io(t,h['t'],h['to']))
     if t>=te: put(f,L['end'],ramp(t,te,.5))
     return f
 print('film seconds',n/F,'shots at',[round(x/F,2) for x in starts])

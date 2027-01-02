@@ -112,3 +112,8 @@ Note: Threads needs its own app because Meta offers the Threads API only to apps
 
 ## Not in scope now
 YouTube, English narration, hooks and series writing, the Figma launch posts from October, paid reach, LinkedIn. Reels only as the four-week test described above.
+
+## Rasa series: status 2 Jan 2027
+- Look approved by Sachin and Kanika on 2 Jan (Adbhuta sample, config/rasa/adbhuta.json). Same design for every rasa: own film, own colour from Natyashastra 6.42 to 6.43.
+- Every rasa reel carries the card "One of the eight rasas of the Natyashastra. Some count nine, with shanta, the peaceful." Source: 6.15 (eight) and the bracketed shanta passage in chapter 6 on our site, line 11 (nine).
+- Nothing is posted until the film rights are checked and Sachin says yes to posting.

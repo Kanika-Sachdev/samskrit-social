@@ -51,12 +51,6 @@
   9.2,
   11.7
  ],
- "fact": {
-  "t": 18.9,
-  "to": 21.7,
-  "s": "In the Natyashastra, its colour is yellow.",
-  "from": "chapter 6, verse 43: पीतश्चैवाद्भुतः"
- },
  "tintAt": [
   8.5,
   9.9
@@ -117,18 +111,33 @@
   },
   {
    "f": "b.mp4",
-   "ss": 24.2,
-   "d": 14.6,
+   "ss": 22.5,
+   "d": 16.9,
    "cx": 0.53,
    "y": 16
   }
  ],
- "end": 21.9,
- "total": 24.2,
+ "end": 24.7,
+ "total": 27.0,
  "source": "Natyashastra, Chapter 6",
  "film": {
   "url": "https://commons.wikimedia.org/wiki/File:Kaliya_Mardan,_The_Childhood_of_Krishna,_1919.webm",
   "a.mp4": "cut from 2430 s, 50 s",
   "b.mp4": "cut from 2635 s, 62 s"
- }
+ },
+ "facts": [
+  {
+   "t": 18.9,
+   "to": 22.3,
+   "s": "One of the eight rasas of the Natyashastra.",
+   "small": "Some count nine, with shanta, the peaceful.",
+   "from": "chapter 6, verse 15: अष्टौ नाट्ये रसाः; shanta passage, line 11: एवं नवरसा दृष्टाः"
+  },
+  {
+   "t": 22.4,
+   "to": 24.6,
+   "s": "Its colour is yellow.",
+   "from": "chapter 6, verse 43: पीतश्चैवाद्भुतः"
+  }
+ ]
 }
